@@ -1,0 +1,241 @@
+body{
+    font-family:dubai;
+    background-image:url(Untitled326_20261209084324.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin:0px;
+}
+
+header{
+    height:125px;
+}
+
+
+.navigation_bar{
+    width:100%;
+    height:100%;
+    background-color:rgb(16, 16, 16);
+    display:flex;
+    align-items: center;
+    overflow: hidden;
+
+
+}
+
+.navigation_bar a{
+    margin-top:20px;
+    color:white;
+    font-weight: bold;
+    text-decoration:none;
+    padding:15px;
+    font-size:30px;
+    display:flex;
+    transition: all 0.15s ease;
+}
+
+
+#pablo_image{
+    width:150px;
+    height:150px;
+    position: relative;
+}
+
+
+
+main{
+    margin-top:50px;
+    display:flex;
+    justify-content: center;
+    height:100vh; /* place it at the middle */
+    align-items: center;
+}
+
+.trivia{
+    background-color:rgb(36, 36, 36);
+    border-radius:10px;
+    height:auto;
+    width:500px;
+    padding:30px;
+    overflow: hidden;
+
+}
+
+.trivia h1{
+    color:white;
+    font-weight: bold;
+    align-items: center;
+    text-align: center;
+    font-size:50px;
+
+}
+
+#trivia_title{
+    color:white;
+    align-items:center;
+    text-align:center;
+}
+
+
+
+.navigation_bar a:hover{
+    border-radius:10px;
+    background-color:rgb(35, 35, 35);
+    transform:scale(1.10);
+}
+
+#account_image{
+    width:150px;
+    height:150px;
+    align-items:center;
+    justify-content: center;
+    display:flex;
+    margin-left:174px;
+
+}
+
+#change_title{
+    color:white;
+    text-align: center;
+    font-size:35spx;
+}
+
+#account_username{
+    color:white;
+    text-align: center;
+}
+.form_row {
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    gap:10px;
+}
+
+.form_row label{
+    color:white;
+    font-weight: bold;
+}
+.form_row input {
+    width: 200px;
+    border:none;
+    border-radius:10px;
+    height:25px;
+    font-family: dubai;
+    font-weight: bold;
+    cursor:pointer;
+
+
+}
+#submit{
+    color:white;
+    font-weight: bold;
+    border:none;
+    background-color:rgb(29, 189, 189);
+    border-radius:10px;
+    height: 30px;
+    width: 125px;
+    cursor:pointer;
+    transition: all ease 0.15s;
+    font-size:16px;
+
+
+
+
+}
+
+input:hover{
+    background-color:rgb(225, 225, 225);
+}
+#delete_account{
+    color:white;
+    font-weight: bold;
+    border:none;
+    background-color:rgb(230, 59, 59);
+    border-radius:10px;
+    height: 30px;
+    width: 125px;
+    cursor:pointer;
+    transition: all ease 0.15s;
+    text-decoration: none;
+    text-align:center;
+    align-items: center;
+    font-family: dubai;
+
+
+}
+
+
+#submit:hover{
+    background-color: rgb(32, 135, 135);
+    transform:scale(1.08);
+}
+
+#delete_account:hover{
+    background-color:rgb(253, 89, 89);
+    transform:scale(1.08);
+}
+
+#submit:active{
+    background-color: rgb(27, 95, 95);
+}
+.radio_buttons{
+    font-weight: bold;
+    color:white;
+    align-items: center;
+    justify-content: center;
+    display:flex;
+    gap:5px;
+    padding:10px;
+    margin-bottom:20px;
+    font-size:23px;
+}
+.radio_buttons input{
+    width:23px;
+    height:23px;
+}
+#delete_account:active{
+    background-color: rgb(201, 68, 68);
+}
+
+.cmd_buttons{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap:20px;
+}
+
+#info_messgae{
+    color:white;
+    align-items:center;
+    justify-content: center;
+    display:flex;
+    text-align:center;
+}
+
+footer{
+    background-color:black;
+    width:100vw;
+    height:auto;
+}
+
+footer h1{
+    transform:translateY(30px);
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    font-size:40px;
+}
+
+.footer_images{
+    position:relative;
+    justify-content: center;
+    align-items:center;
+    display:flex;
+}
+
+.footer_images img{
+    width:200px;
+    height:200px;
+}

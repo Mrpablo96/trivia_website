@@ -1,0 +1,299 @@
+body{
+    font-family:dubai;
+    background-image:url(Untitled326_20261209084324.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin:0px;
+}
+
+header{
+    height:125px;
+}
+
+
+.navigation_bar{
+    width:100%;
+    height:100%;
+    background-color:rgb(16, 16, 16);
+    display:flex;
+    align-items: center;
+    overflow: hidden;
+    object-fit: cover;
+
+
+}
+
+.navigation_bar a{
+    margin-top:20px;
+    color:white;
+    font-weight: bold;
+    text-decoration:none;
+    padding:15px;
+    font-size:30px;
+    display:flex;
+    transition: all 0.15s ease;
+}
+
+
+#pablo_image{
+    width:150px;
+    height:150px;
+    position: relative;
+}
+
+
+
+main{
+    margin:0px;
+    display:flex;
+    justify-content: center;
+    height:100vh; /* place it at the middle */
+    align-items: center;
+}
+
+.game{
+    display:flex;
+    justify-content: center;
+    align-items:center;
+    flex-direction: row;
+    gap:60px;
+    padding:25px;
+
+}
+
+
+.trivia , .chat{
+    background-color:rgb(36, 36, 36);
+    border-radius:10px;
+    width:auto;
+    padding:25px;
+}
+
+.chat{
+    overflow:hidden;
+    display:flex;
+    flex-direction: column;
+    width:500px;
+    height:490px;
+
+}
+
+.display_players{
+    display:flex;
+    flex-direction:row;
+    gap:12px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex-shrink: 0;
+    transform: translateY(-50px);
+    scrollbar-width: thin;                 /* Firefox */
+    scrollbar-color: #777 #242424; 
+
+}
+
+.player{
+    flex: 0 0 auto;
+    text-align:center;
+    color:white;
+
+}
+
+.display_players::-webkit-scrollbar {
+    height: 8px;                           /* Scrollbar thickness */
+}
+
+.display_players::-webkit-scrollbar-track {
+    background: #242424;
+    border-radius: 10px;
+}
+
+.display_players::-webkit-scrollbar-thumb {
+    background: #777;
+    border-radius: 10px;
+}
+
+.display_players::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+
+
+.display_players img{
+    margin-top:50px;
+    width:100px;
+    height:100px;
+    object-fit: cover;
+}
+
+.message_area{
+    margin-top:auto;
+    display:flex;
+    justify-content: center;
+    align-items:center;
+    text-align:center;
+    flex-direction: row;
+    gap:12px;
+}
+
+#send_button{
+    background-color:rgb(29, 189, 189);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight: bold;
+    width:100px;
+    height:30px;
+    transition:all ease 0.15s;
+
+
+}
+
+#send_button:hover{
+    background-color:rgb(27, 159, 159);
+    transform:scale(1.05);
+
+}
+
+#send_button:active{
+    background-color:rgb(65, 218, 218);
+
+}
+
+.message_area input{
+    background-color:rgb(58, 58, 58);
+    border:none;
+    border-radius:15px;
+    width: 500px;
+    height: 30px;
+    color:white;
+    font-family: dubai;
+    font-size:20px;
+    transition:all ease 0.15s;
+
+}
+.message_area input:hover{
+    background-color:rgb(73, 73, 73);
+    transform:scale(1.04);
+    cursor:pointer;
+
+}
+
+.message_area input:active{
+    background-color:rgb(39, 39, 39);
+    border-color:rgb(39, 39, 39);
+
+}
+.trivia h1{
+    color:white;
+    font-weight: bold;
+    align-items: center;
+    text-align: center;
+    font-size:50px;
+
+}
+
+#trivia_title{
+    color:white;
+    align-items:center;
+    text-align:center;
+}
+
+#room_header{
+    color:white;
+}
+
+#lobby_message{
+    color:white;
+    font-weight: bold;
+}
+
+#delete_room{
+    color:white;
+    font-weight: bold;
+    background-color:rgb(247, 74, 74);
+    border:none;
+    border-radius:10px;
+    padding:5px;
+    margin-left:10px;
+    transition:all ease 0.15s;
+
+}
+
+#delete_room:hover{
+    background-color:rgb(243, 122, 122);
+}
+
+.keys{
+    display: grid; /* means display them like grid layout*/
+    grid-auto-flow: column; /* fill the items like columns (depends on the max number of rows)*/
+    grid-template-rows: repeat(6, auto); /* means the max limit is six rows , if rows == 6 , then create another column with six rows */
+    gap: 10px; /*the gap between elements*/
+    padding: 20px;
+}
+
+
+.keys button{
+    border:none;
+    background-color:rgb(53, 53, 53);
+    color:white;
+    font-weight: bold;
+    width:100px;
+    height:40px;
+    border-radius:10px;
+    transition: all 0.15s ease;
+
+
+}
+
+button:hover{
+    background-color:rgb(94, 94, 94);
+    transform:scale(1.08);
+}
+button:active{
+    background-color:rgb(28, 28, 28);
+}
+
+#catagory{
+    background-color: rgb(29, 189, 189);
+}
+
+#catagory:hover{
+    background-color:rgb(59, 130, 130);
+    
+}
+#catagory:active{
+    background-color:rgba(156, 255, 255, 0.853);
+}
+
+.navigation_bar a:hover{
+    border-radius:10px;
+    background-color:rgb(35, 35, 35);
+    transform:scale(1.10);
+}
+
+footer{
+    background-color:black;
+    width:100vw;
+    height:auto;
+}
+
+footer h1{
+    transform:translateY(30px);
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    font-size:40px;
+}
+
+.footer_images{
+    position:relative;
+    justify-content: center;
+    align-items:center;
+    display:flex;
+}
+
+.footer_images img{
+    width:200px;
+    height:200px;
+}

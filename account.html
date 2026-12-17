@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>brawl stars trivia</title>
+    <link rel="stylesheet" href="account_style.css">
+</head>
+<body>
+    <header>
+        <nav class="navigation_bar">
+            <img id="pablo_image" src="Untitled5_20260607211232.png">
+            <a href="leadborder.html">ترتيب الاعبين</a>
+        </nav>
+
+    </header>
+
+    <main>
+        <!-- we need to create a h1 title to display title has different bg color-->
+        <!--and we need catacry buttons and normal buttons-->
+        <form class="trivia" id="auth_form" novalidate>
+            <img src="user_icon.png" id="account_image" alt="User icon">
+            <h2 id="account_username"></h2>
+            <hr>
+            <br>
+            <h2 id="change_title">تغيير اسم المستخدم</h2>
+            <div class="form_row">
+                <label for="username">اسم مستخدم جديد</label>
+                <input id="username" type="text" minlength="3" maxlength="20" autocomplete="username"
+                required placeholder="jax67">
+            </div>
+            <br>
+
+            <hr>
+
+            <h2 id="change_title">تغيير كلمة المرور</h2>
+
+            <div class="form_row">
+                <label for="password">كلمة المرور القديمة </label>
+                <input id="current_password" type="password" minlength="8" maxlength="18" autocomplete="current-password" required>
+            </div>
+
+            <div class="form_row">
+                <label for="new_password">كلمة المرور الجديدة</label>
+                <input id="new_password" type="password" minlength="8" maxlength="18" autocomplete="new-password" required>
+            </div>
+            <br>
+            <hr>
+            <br>
+            
+            <div class="cmd_buttons">
+                <button id="submit" type="submit">حفظ التغييرات</button>
+                
+                <button id="delete_account" type="button">حذف الحساب</button>
+               
+            </div>
+
+
+
+        <p id="form_message" role="alert" hidden></p></form>
+
+
+    </main>
+
+    <footer>
+        <h1>credits:-</h1>
+        <div class="footer_images">
+            <img src="Untitled5_20260607211232.png">
+            <img src="Untitled5_20260607211232.png">
+
+
+        </div>
+
+
+    </footer>
+    
+<script src="api.js"></script><script src="account.js"></script>
+</body>
+</html>

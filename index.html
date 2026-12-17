@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>brawl stars trivia</title>
+    <link rel="stylesheet" href="log_in_style.css">
+</head>
+<body>
+    <header>
+        <nav class="navigation_bar">
+            <img id="pablo_image" src="Untitled5_20260607211232.png">
+            <a href="leadborder.html">ترتيب الاعبين</a>
+        </nav>
+
+    </header>
+
+    <main>
+        <!-- we need to create a h1 title to display title has different bg color-->
+        <!--and we need catacry buttons and normal buttons-->
+        <form class="trivia" id="auth_form" novalidate>
+            <h1>انشاء حساب</h1>
+            <hr>
+            <br>
+
+            <div class="form_row">
+                <label for="username">اسم المستخدم</label>
+                <input id="username" type="text" minlength="3" maxlength="20" autocomplete="username"
+                required placeholder="jax67">
+            </div>
+
+            <div class="form_row">
+                <label for="password">كلمة المرور</label>
+                <input id="password" type="password" minlength="8" maxlength="18" autocomplete="new-password" required>
+            </div>
+
+
+            <div class="radio_buttons">
+                <input id="gender_male" type="radio" name="gender" value="male">
+                <label for="gender_male">ذكر</label>
+
+                <input id="gender_female" type="radio" name="gender" value="female">
+                <label for="gender_female">أنثى</label>
+            </div>
+
+            
+            <div class="cmd_buttons">
+                <button id="submit" type="submit">انشاء الحساب</button>
+                
+                <a id="log_in" href="./log_in.html">لدي حساب بالفعل</a>
+               
+            </div>
+
+
+   
+            <h6 id="info_messgae"> (': انشاء حساب مهم لتمييز الاعبين وتوزيع النقاط وحركات</h6>
+        <p id="form_message" role="alert" hidden></p></form>
+
+
+    </main>
+
+    <footer>
+        <h1>credits:-</h1>
+        <div class="footer_images">
+            <img src="Untitled5_20260607211232.png">
+            <img src="Untitled5_20260607211232.png">
+
+
+        </div>
+
+
+    </footer>
+    
+<script src="api.js"></script><script src="auth.js"></script>
+</body>
+</html>

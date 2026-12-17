@@ -1,0 +1,184 @@
+body{
+    font-family:dubai;
+    background-image:url(Untitled326_20261209084324.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin:0px;
+}
+
+header{
+    height:125px;
+}
+
+
+.navigation_bar{
+    width:100%;
+    height:100%;
+    background-color:rgb(16, 16, 16);
+    display:flex;
+    align-items: center;
+    overflow: hidden;
+
+
+}
+
+.navigation_bar a{
+    margin-top:20px;
+    color:white;
+    font-weight: bold;
+    text-decoration:none;
+    padding:15px;
+    font-size:30px;
+    display:flex;
+    transition: all 0.15s ease;
+}
+
+
+#pablo_image{
+    width:150px;
+    height:150px;
+    position: relative;
+}
+
+
+
+main{
+    margin:0px;
+    display:flex;
+    justify-content: center;
+    height:100vh; /* place it at the middle */
+    align-items: center;
+}
+
+.trivia{
+    background-color:rgb(36, 36, 36);
+    border-radius:10px;
+    width:auto;
+    padding:40px;
+}
+
+.trivia h1{
+    margin-top:20px;
+    color:white;
+    font-weight: bold;
+    align-items: center;
+    text-align: center;
+    font-size:50px;
+
+}
+.trivia h3{
+    color:white;
+    font-weight: bold;
+    align-items: center;
+    text-align: center;
+    font-size:35px;
+
+
+}
+#trivia_title{
+    color:white;
+    align-items:center;
+    text-align:center;
+}
+
+.button_grid{
+    padding-left:10px;
+    display: grid; /* means display them like grid layout*/
+    grid-auto-flow: row; /* fill the items like rows (depends on the max number of columns)*/
+    grid-template-columns: repeat(2, auto); /* means the max limit is 2 columns , if columns == 2 , then create another row with 2 columns*/
+    gap: 20px 120px; /*the gap between elements*/
+    padding: 20px;
+}
+
+.answer {
+    display: flex;
+    align-items: center;
+    gap:10px;
+}
+
+.answer span {
+    display:flex;
+    font-size:25px;
+    color: white;
+    font-weight: bold;
+}
+
+
+.button_grid button{
+    border:none;
+    background-color:rgb(53, 53, 53);
+    color:white;
+    font-weight: bold;
+    width:200px;
+    height:40px;
+    border-radius:10px;
+    transition: all 0.15s ease;
+
+
+}
+
+button:hover{
+    background-color:rgb(100, 100, 100);
+    transform:scale(1.07);
+}
+button:active{
+    background-color:rgb(17, 17, 17);
+}
+
+#confirm_button{
+    margin-left:210px;
+    border:none;
+    background-color:rgb(29, 189, 189);
+    color:white;
+    font-weight: bold;
+    width:200px;
+    height:40px;
+    border-radius:10px;
+    transition: all 0.15s ease;
+    font-size:20px;
+
+}
+
+#confirm_button:hover{
+    background-color:rgb(24, 133, 133);
+    transform:scale(1.10);
+
+}
+
+#confirm_button:active{
+    background-color:rgb(17, 83, 83);
+
+}
+
+.navigation_bar a:hover{
+    border-radius:10px;
+    background-color:rgb(35, 35, 35);
+    transform:scale(1.10);
+}
+
+footer{
+    background-color:black;
+    width:100vw;
+    height:auto;
+}
+
+footer h1{
+    transform:translateY(30px);
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    font-size:40px;
+}
+
+.footer_images{
+    position:relative;
+    justify-content: center;
+    align-items:center;
+    display:flex;
+}
+
+.footer_images img{
+    width:200px;
+    height:200px;
+}

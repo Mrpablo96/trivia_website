@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>brawl stars trivia</title>
+    <link rel="stylesheet" href="create_room_style.css">
+</head>
+<body>
+    <header>
+        <nav class="navigation_bar">
+            <img id="pablo_image" src="Untitled5_20260607211232.png">
+            <a href="leadborder.html">ترتيب الاعبين</a>
+            <a href="account.html">الحساب</a>
+        </nav>
+
+    </header>
+
+    <main>
+        <!-- we need to create a h1 title to display title has different bg color-->
+        <!--and we need catacry buttons and normal buttons-->
+        <form class="trivia" id="create_room_form" novalidate>
+            <h1>انشاء روم</h1>
+            <hr>
+            <br>
+
+            <div class="form_row">
+                <label for="room_name">اسم الروم</label>
+                <input id="room_name" type="text" minlength="3" maxlength="20" required
+                required placeholder="je3ad room">
+            </div>
+
+            <div class="form_row">
+                <label for="members_number">عدد الاعضاء</label>
+                <input id="members_number" type="number" required min="2" max="10" value="2">
+            </div>
+            
+            <div class="cmd_buttons">
+                <button id="submit" type="submit">انشاء الروم</button>
+                
+                <a href="game_mode.html">
+                    <button id="log_in">الغاء</button>
+
+                </a>
+               
+            </div>
+
+        <p id="form_message" role="alert" hidden></p></form>
+
+
+    </main>
+
+    <footer>
+        <h1>credits:-</h1>
+        <div class="footer_images">
+            <img src="Untitled5_20260607211232.png">
+            <img src="Untitled5_20260607211232.png">
+
+
+        </div>
+
+
+    </footer>
+    
+<script src="api.js"></script><script src="room_forms.js"></script>
+</body>
+</html>
