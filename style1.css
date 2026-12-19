@@ -220,6 +220,23 @@ main{
 
 }
 
+#leave_room{
+    color:white;
+    font-weight: bold;
+    background-color:rgb(247, 74, 74);
+    border:none;
+    border-radius:10px;
+    padding:5px;
+    margin-left:10px;
+    transition:all ease 0.15s;
+
+}
+
+#leave_room:hover{
+    background-color:rgb(243, 122, 122);
+
+}
+
 #delete_room:hover{
     background-color:rgb(243, 122, 122);
 }
