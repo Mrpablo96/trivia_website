@@ -51,6 +51,113 @@ main{
     align-items: center;
 }
 
+.game{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:row;
+    gap:40px;
+    padding:24px;
+}
+
+.chat{
+    box-sizing:content-box;
+    background-color:rgb(36, 36, 36);
+    border-radius:10px;
+    width:500px;
+    height:490px;
+    padding:25px;
+    color:white;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.display_players{
+    display:flex;
+    flex-direction:row;
+    gap:12px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex-shrink:0;
+    transform:translateY(-50px);
+    scrollbar-width:thin;
+    scrollbar-color:#777 #242424;
+}
+
+.player{
+    flex:0 0 auto;
+    text-align:center;
+    color:white;
+}
+
+.display_players img{
+    margin-top:50px;
+    width:100px;
+    height:100px;
+    object-fit:cover;
+}
+
+.display_players::-webkit-scrollbar{height:8px;}
+.display_players::-webkit-scrollbar-track{background:#242424;border-radius:10px;}
+.display_players::-webkit-scrollbar-thumb{background:#777;border-radius:10px;}
+.display_players::-webkit-scrollbar-thumb:hover{background:#aaa;}
+
+.message_area{
+    margin-top:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:row;
+    gap:12px;
+}
+
+.message_area input{
+    background-color:rgb(58,58,58);
+    border:none;
+    border-radius:15px;
+    width:500px;
+    height:30px;
+    color:white;
+    font-family:dubai;
+    font-size:20px;
+}
+
+#send_button{
+    background-color:rgb(29,189,189);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:bold;
+    width:100px;
+    height:30px;
+}
+
+#room_header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+
+#room_header button,.kick_player{
+    color:white;
+    font-weight:bold;
+    background-color:rgb(247, 74, 74);
+    border:none;
+    border-radius:10px;
+    padding:5px;
+    margin-left:10px;
+    cursor:pointer;
+}
+
+@media (max-width: 900px){
+    main{height:auto; min-height:100vh; padding:20px 0;}
+    .game{flex-direction:column;}
+    .chat,.trivia{width:min(90vw,500px); box-sizing:border-box;}
+}
+
 .trivia{
     background-color:rgb(36, 36, 36);
     border-radius:10px;

@@ -12,7 +12,6 @@
             <img id="pablo_image" src="Untitled5_20260607211232.png">
             <a href="account.html">الحساب</a>
             <a href="leadborder.html">ترتيب الاعبين</a>
-            <a>الدردشة </a>
         </nav>
 
     </header>
@@ -20,6 +19,7 @@
     <main>
         <!-- we need to create a h1 title to display title has different bg color-->
         <!--and we need catacry buttons and normal buttons-->
+        <div class="game">
         <div class="trivia">
             <h1>شنو هي اقدم شخصية مقارنة بلأتي</h1>
             <h3>النقاط الحالية: 0</h3>
@@ -55,6 +55,16 @@
    
          
         </div>
+        <div class="chat">
+            <div id="room_header"><strong>Room ID: <span id="room_id">—</span></strong><div><button id="leave_room">مغادرة الروم</button><button id="delete_room" hidden>حدف الروم</button></div></div>
+            <p id="lobby_message" role="status"></p>
+            <div class="display_players" id="display_players"></div>
+            <div class="message_area">
+                <input type="text" aria-label="رسالة الدردشة">
+                <button id="send_button" type="button">ارسال</button>
+            </div>
+        </div>
+        </div>
 
 
     </main>
@@ -70,5 +80,6 @@
 
     </footer>
     
+<script src="api.js"></script><script src="lobby.js"></script>
 </body>
 </html>

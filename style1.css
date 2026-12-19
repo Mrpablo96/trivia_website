@@ -208,7 +208,8 @@ main{
     font-weight: bold;
 }
 
-#delete_room{
+#delete_room,
+.kick_player{
     color:white;
     font-weight: bold;
     background-color:rgb(247, 74, 74);
@@ -217,6 +218,7 @@ main{
     padding:5px;
     margin-left:10px;
     transition:all ease 0.15s;
+    padding:5px;
 
 }
 
@@ -237,7 +239,8 @@ main{
 
 }
 
-#delete_room:hover{
+#delete_room:hover,
+.kick_player:hover{
     background-color:rgb(243, 122, 122);
 }
 
