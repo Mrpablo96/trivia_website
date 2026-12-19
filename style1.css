@@ -136,6 +136,26 @@ main{
     gap:12px;
 }
 
+.chat_messages{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:10px 4px;
+    margin:8px 0;
+    color:white;
+}
+
+.chat_message{display:flex;align-items:flex-start;gap:10px;}
+.chat_message img{width:36px;height:36px;object-fit:cover;border-radius:50%;}
+.chat_message_body{min-width:0;}
+.chat_message_heading{display:flex;align-items:baseline;gap:9px;}
+.chat_message_heading strong{color:#fff;font-size:15px;}
+.chat_message_heading time{color:#aaa;font-size:11px;}
+.chat_message_body p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#e4e4e4;}
+
 #send_button{
     background-color:rgb(29, 189, 189);
     border:none;

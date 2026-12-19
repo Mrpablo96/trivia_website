@@ -1,0 +1,64 @@
+requireLogin();
+const chatList = document.getElementById('chat_messages');
+const chatInput = document.querySelector('.message_area input');
+const sendButton = document.getElementById('send_button');
+const roomCode = localStorage.getItem('trivia_room_id');
+let chatSocket;
+let reconnectTimer;
+
+function addChatMessage(message) {
+  const row = document.createElement('article');
+  row.className = 'chat_message';
+  const avatar = document.createElement('img');
+  avatar.src = 'user_icon.png'; avatar.alt = '';
+  const body = document.createElement('div'); body.className = 'chat_message_body';
+  const heading = document.createElement('div'); heading.className = 'chat_message_heading';
+  const name = document.createElement('strong'); name.textContent = message.username;
+  const time = document.createElement('time');
+  const date = new Date(message.created_at);
+  time.dateTime = message.created_at;
+  time.textContent = date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  const content = document.createElement('p'); content.textContent = message.content;
+  heading.append(name, time); body.append(heading, content); row.append(avatar, body);
+  chatList.append(row); chatList.scrollTop = chatList.scrollHeight;
+}
+
+function connectChat() {
+  if (!roomCode || !chatList) return;
+  const token = localStorage.getItem('trivia_token');
+  if (!token) { location.href = 'log_in.html'; return; }
+  const scheme = API_BASE_URL.startsWith('https:') ? 'wss:' : 'ws:';
+  const socketUrl = `${scheme}//${new URL(API_BASE_URL).host}/rooms/${encodeURIComponent(roomCode)}/chat?token=${encodeURIComponent(token)}`;
+  chatSocket = new WebSocket(socketUrl);
+  chatSocket.addEventListener('message', event => {
+    const data = JSON.parse(event.data);
+    if (data.type === 'history') {
+      chatList.replaceChildren();
+      data.messages.forEach(addChatMessage);
+    } else if (data.type === 'message') addChatMessage(data);
+  });
+  chatSocket.addEventListener('close', event => {
+    if (event.code === 4403) {
+      localStorage.removeItem('trivia_room_id');
+      location.href = 'game_mode.html';
+      return;
+    }
+    reconnectTimer = setTimeout(connectChat, 2500);
+  });
+}
+
+function sendChatMessage() {
+  const content = chatInput.value.trim();
+  if (!content) return;
+  if (!chatSocket || chatSocket.readyState !== WebSocket.OPEN) return;
+  chatSocket.send(JSON.stringify({content}));
+  chatInput.value = '';
+  chatInput.focus();
+}
+
+sendButton?.addEventListener('click', sendChatMessage);
+chatInput?.addEventListener('keydown', event => {
+  if (event.key === 'Enter') { event.preventDefault(); sendChatMessage(); }
+});
+window.addEventListener('beforeunload', () => { clearTimeout(reconnectTimer); chatSocket?.close(); });
+connectChat();
