@@ -1,5 +1,5 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || 'http://127.0.0.1:8100';
+const API_BASE_URL = window.API_BASE_URL || 'https://administration-fails-envelope-element.trycloudflare.com';
 const api = {
   async request(path, options = {}) {
     let response;
