@@ -1,5 +1,5 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || 'https://administrator-vegetation-acre-concentrate.trycloudflare.com';
+const API_BASE_URL = window.API_BASE_URL || '';
 const api = {
   async request(path, options = {}) {
     let response;
