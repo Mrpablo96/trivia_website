@@ -37,6 +37,10 @@ function connectChat() {
       chatList.replaceChildren();
       data.messages.forEach(addChatMessage);
     } else if (data.type === 'message') addChatMessage(data);
+    else if (data.type === 'error') {
+      const status = document.getElementById('lobby_message');
+      if (status) status.textContent = data.detail;
+    }
     else if (data.type === 'presence_snapshot') {
       window.onlineRoomPlayers = new Set(data.online);
       window.dispatchEvent(new Event('room-presence-change'));
@@ -56,6 +60,19 @@ function connectChat() {
   });
 }
 
+async function refreshTurnPermission() {
+  if (!roomCode) return;
+  try {
+    const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
+    chatInput.disabled = !room.is_turn;
+    sendButton.disabled = !room.is_turn;
+    chatInput.placeholder = room.is_turn ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
+    document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
+      button.disabled = !room.is_turn;
+    });
+  } catch {}
+}
+
 function sendChatMessage() {
   const content = chatInput.value.trim();
   if (!content) return;
@@ -71,3 +88,5 @@ chatInput?.addEventListener('keydown', event => {
 });
 window.addEventListener('beforeunload', () => { clearTimeout(reconnectTimer); chatSocket?.close(); });
 connectChat();
+refreshTurnPermission();
+setInterval(refreshTurnPermission, 1500);

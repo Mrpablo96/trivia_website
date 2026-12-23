@@ -75,6 +75,11 @@ header{
     flex:0 0 auto;
 }
 
+.player_status_placeholder{
+    position:relative;
+    top:-20px;
+}
+
 .player_status h3,
 .player_status h4{
     margin:1px 0;
@@ -154,9 +159,16 @@ main{
 }
 
 .player_admin_controls{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.player_admin_controls .kick_player,
+.player_admin_controls .award_points_toggle,
+.player_admin_controls .give_turn_button{width:112px;box-sizing:border-box;}
+.player_admin_controls .kick_player{margin-left:0;}
+.give_turn_button{color:white;font-weight:bold;background:#277e7e;border:1px solid #49bcbc;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.give_turn_button:disabled{opacity:.65;cursor:default;}
 .points_menu_wrap{position:relative;}
-.award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#343434;border:1px solid #666;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
-.award_points_toggle:hover,.award_points_menu button:hover{background:#555;}
+.award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#7ad39d;border-radius:10px;border: 1px solid #7ad39d ; padding :5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap; transition: all 0.15s ease;}
+.award_points_toggle:hover,.award_points_menu button:hover{background:#62b182 ; border-color:#62b182 ;}
+.award_points_toggle:hover,.award_points_menu button:active{background:#53936c ; border-color:#53936c}
 .award_points_menu{position:fixed;z-index:1000;display:flex;flex-direction:column;gap:3px;min-width:112px;padding:5px;background:#202020;border:1px solid #555;border-radius:8px;box-shadow:0 5px 16px #0009;}
 .award_points_menu[hidden]{display:none;}
 

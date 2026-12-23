@@ -10,7 +10,9 @@ document.getElementById('room_id').textContent = roomId || '—';
 function renderPlayers(room) {
   document.querySelectorAll('.award_points_menu').forEach(menu => menu.remove());
   const online = window.onlineRoomPlayers || new Set([localStorage.getItem('trivia_username')]);
-  const ranking = [...room.players].sort((a, b) => (room.scores?.[b] || 0) - (room.scores?.[a] || 0));
+  const ranking = room.players
+    .filter(username => username !== room.admin_username)
+    .sort((a, b) => (room.scores?.[b] || 0) - (room.scores?.[a] || 0));
   const oldPositions = new Map();
   if (pointsBox) pointsBox.querySelectorAll('.player_status').forEach(card => {
     if (card.dataset.username) oldPositions.set(card.dataset.username, card.getBoundingClientRect());
@@ -25,7 +27,7 @@ function renderPlayers(room) {
     const label=document.createElement('h3'); label.textContent=username;
     card.append(img,label);
     if (room.is_admin && username !== localStorage.getItem('trivia_username')) {
-      const kick=document.createElement('button'); kick.type='button'; kick.className='kick_player'; kick.textContent='Kick';
+      const kick=document.createElement('button'); kick.type='button'; kick.className='kick_player'; kick.textContent='طرد';
       kick.addEventListener('click', async () => {
         if (!confirm(`Kick ${username} from this room?`)) return;
         kick.disabled=true;
@@ -76,11 +78,27 @@ function renderPlayers(room) {
       }
       pointsWrap.append(pointsToggle);
       controls.append(pointsWrap);
+      const turnButton = document.createElement('button');
+      turnButton.type = 'button';
+      turnButton.className = 'give_turn_button';
+      turnButton.textContent = room.active_username === username ? 'الدور معه' : 'اعطاء الدور';
+      turnButton.disabled = room.active_username === username;
+      turnButton.addEventListener('click', async () => {
+        turnButton.disabled = true;
+        try {
+          await api.room(`/rooms/${encodeURIComponent(roomId)}/turn`, 'POST', {username});
+          await refreshRoom();
+        } catch (error) {
+          statusBox.textContent = error.message;
+          turnButton.disabled = false;
+        }
+      });
+      controls.append(turnButton);
       card.append(controls);
     }
     return card;
   }));
-  if (pointsBox) pointsBox.replaceChildren(...ranking.map(username => {
+  const statusCards = ranking.map(username => {
     const status=document.createElement('div'); status.className='player_status';
     status.dataset.username = username;
     const img=document.createElement('img');
@@ -90,7 +108,30 @@ function renderPlayers(room) {
     const name=document.createElement('h3'); name.textContent=username;
     const points=document.createElement('h4'); points.textContent=`${room.scores?.[username] || 0} pts`;
     status.append(img,name,points); return status;
-  }));
+  });
+  const playerCapacity = Math.max(0, room.capacity - 1);
+  const emptySeats = Math.max(0, playerCapacity - ranking.length);
+  for (let seat = 0; seat < emptySeats; seat++) {
+    const placeholder=document.createElement('div');
+    placeholder.className='player_status player_status_placeholder';
+    placeholder.setAttribute('aria-label', 'Empty player slot');
+    const img=document.createElement('img');
+    img.src='user_image_30opacity.png';
+    img.alt='Empty player slot';
+    const name=document.createElement('h3'); name.textContent=' ';
+    const points=document.createElement('h4'); points.textContent=' ';
+    placeholder.append(img,name,points);
+    statusCards.push(placeholder);
+  }
+  if (pointsBox) pointsBox.replaceChildren(...statusCards);
+  document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
+    button.disabled = !room.is_turn;
+    const link = button.closest('a');
+    if (link && button.id === 'confirm_button') {
+      link.classList.toggle('spectator_disabled', !room.is_turn);
+      link.onclick = event => { if (!room.is_turn) event.preventDefault(); };
+    }
+  });
   if (pointsBox) pointsBox.querySelectorAll('.player_status').forEach(card => {
     const old = oldPositions.get(card.dataset.username);
     if (!old) return;
