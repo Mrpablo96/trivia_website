@@ -8,6 +8,7 @@ const pointsBox = document.getElementById('display_player_points');
 let currentRoom = null;
 document.getElementById('room_id').textContent = roomId || '—';
 function renderPlayers(room) {
+  document.querySelectorAll('.award_points_menu').forEach(menu => menu.remove());
   const online = window.onlineRoomPlayers || new Set([localStorage.getItem('trivia_username')]);
   const ranking = [...room.players].sort((a, b) => (room.scores?.[b] || 0) - (room.scores?.[a] || 0));
   const oldPositions = new Map();
@@ -44,8 +45,14 @@ function renderPlayers(room) {
       const menu = document.createElement('div');
       menu.className = 'award_points_menu';
       menu.hidden = true;
+      document.body.append(menu);
       pointsToggle.addEventListener('click', () => {
         menu.hidden = !menu.hidden;
+        if (!menu.hidden) {
+          const rect = pointsToggle.getBoundingClientRect();
+          menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 120))}px`;
+          menu.style.top = `${Math.min(rect.bottom + 5, window.innerHeight - 230)}px`;
+        }
         pointsToggle.setAttribute('aria-expanded', String(!menu.hidden));
       });
       for (const amount of [200, 400, 600, 800, 1000]) {
@@ -57,6 +64,7 @@ function renderPlayers(room) {
           try {
             await api.room(`/rooms/${encodeURIComponent(roomId)}/scores/increase`, 'POST', {username, points:amount});
             menu.hidden = true;
+            menu.remove();
             pointsToggle.setAttribute('aria-expanded', 'false');
             await refreshRoom();
           } catch (error) {
@@ -66,7 +74,7 @@ function renderPlayers(room) {
         });
         menu.append(option);
       }
-      pointsWrap.append(pointsToggle, menu);
+      pointsWrap.append(pointsToggle);
       controls.append(pointsWrap);
       card.append(controls);
     }
