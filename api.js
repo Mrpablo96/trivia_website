@@ -1,5 +1,5 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || '';
+const API_BASE_URL = window.API_BASE_URL || 'https://launches-packing-liberty-los.trycloudflare.com';
 const api = {
   async request(path, options = {}) {
     let response;
