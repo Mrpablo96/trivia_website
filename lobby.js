@@ -18,7 +18,8 @@ function renderPlayers(room) {
     const card=document.createElement('div'); card.className='player';
     const img=document.createElement('img');
     const isOnline = online.has(username);
-    img.src = isOnline ? 'user_icon.png' : 'user_image_30opacity.png';
+    img.src = !isOnline ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : 'user_icon.png';
+    if (isOnline && username === room.admin_username) img.classList.add('admin_avatar');
     img.alt = isOnline ? 'Online' : 'Offline';
     const label=document.createElement('h3'); label.textContent=username;
     card.append(img,label);
@@ -30,7 +31,44 @@ function renderPlayers(room) {
         try { await api.room(`/rooms/${encodeURIComponent(roomId)}/members/${encodeURIComponent(username)}`, 'DELETE'); await refreshRoom(); }
         catch (error) { statusBox.textContent=error.message; kick.disabled=false; }
       });
-      card.append(kick);
+      const controls = document.createElement('div');
+      controls.className = 'player_admin_controls';
+      controls.append(kick);
+      const pointsWrap = document.createElement('div');
+      pointsWrap.className = 'points_menu_wrap';
+      const pointsToggle = document.createElement('button');
+      pointsToggle.type = 'button';
+      pointsToggle.className = 'award_points_toggle';
+      pointsToggle.textContent = 'زيادة النقاط';
+      pointsToggle.setAttribute('aria-expanded', 'false');
+      const menu = document.createElement('div');
+      menu.className = 'award_points_menu';
+      menu.hidden = true;
+      pointsToggle.addEventListener('click', () => {
+        menu.hidden = !menu.hidden;
+        pointsToggle.setAttribute('aria-expanded', String(!menu.hidden));
+      });
+      for (const amount of [200, 400, 600, 800, 1000]) {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.textContent = `+${amount}`;
+        option.addEventListener('click', async () => {
+          option.disabled = true;
+          try {
+            await api.room(`/rooms/${encodeURIComponent(roomId)}/scores/increase`, 'POST', {username, points:amount});
+            menu.hidden = true;
+            pointsToggle.setAttribute('aria-expanded', 'false');
+            await refreshRoom();
+          } catch (error) {
+            statusBox.textContent = error.message;
+            option.disabled = false;
+          }
+        });
+        menu.append(option);
+      }
+      pointsWrap.append(pointsToggle, menu);
+      controls.append(pointsWrap);
+      card.append(controls);
     }
     return card;
   }));
@@ -38,7 +76,8 @@ function renderPlayers(room) {
     const status=document.createElement('div'); status.className='player_status';
     status.dataset.username = username;
     const img=document.createElement('img');
-    img.src=online.has(username) ? 'user_icon.png' : 'user_image_30opacity.png';
+    img.src=!online.has(username) ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : 'user_icon.png';
+    if (online.has(username) && username === room.admin_username) img.classList.add('admin_avatar');
     img.alt=online.has(username) ? 'Online' : 'Offline';
     const name=document.createElement('h3'); name.textContent=username;
     const points=document.createElement('h4'); points.textContent=`${room.scores?.[username] || 0} pts`;

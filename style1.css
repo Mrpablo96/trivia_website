@@ -54,6 +54,8 @@ header{
     margin-bottom:30px;
     border-radius:50px;
     margin:50px auto;
+    padding:8px 16px;
+    gap:6px;
     overflow-x:auto;
     overflow-y:hidden;
 
@@ -82,6 +84,12 @@ header{
 .player_status img{
     width:70px;
     height:70px;
+}
+
+.player_status img.admin_avatar{
+    width:70px;
+    height:70px;
+    transform:scale(1.3);
 }
 
 
@@ -142,8 +150,15 @@ main{
     flex: 0 0 auto;
     text-align:center;
     color:white;
-
+    position:relative;
 }
+
+.player_admin_controls{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.points_menu_wrap{position:relative;}
+.award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#343434;border:1px solid #666;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.award_points_toggle:hover,.award_points_menu button:hover{background:#555;}
+.award_points_menu{position:absolute;z-index:5;top:calc(100% + 4px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:3px;min-width:100%;padding:5px;background:#202020;border:1px solid #555;border-radius:8px;box-shadow:0 5px 16px #0009;}
+.award_points_menu[hidden]{display:none;}
 
 .display_players::-webkit-scrollbar {
     height: 8px;                           /* Scrollbar thickness */
@@ -170,6 +185,12 @@ main{
     width:100px;
     height:100px;
     object-fit: cover;
+}
+
+.display_players img.admin_avatar{
+    width:100px;
+    height:100px;
+    transform:scale(1.3);
 }
 
 .message_area{
