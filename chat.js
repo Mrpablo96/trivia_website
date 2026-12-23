@@ -64,9 +64,10 @@ async function refreshTurnPermission() {
   if (!roomCode) return;
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
-    chatInput.disabled = !room.is_turn;
-    sendButton.disabled = !room.is_turn;
-    chatInput.placeholder = room.is_turn ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
+    const canChat = room.is_admin || room.is_turn;
+    chatInput.disabled = !canChat;
+    sendButton.disabled = !canChat;
+    chatInput.placeholder = canChat ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
     document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
       button.disabled = !room.is_turn;
     });
