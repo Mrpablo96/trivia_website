@@ -20,6 +20,7 @@ header{
     align-items: center;
     overflow: hidden;
     object-fit: cover;
+    margin-bottom:30px;
 
 
 }
@@ -42,10 +43,49 @@ header{
     position: relative;
 }
 
+.display_player_points{
+    background-color:#242424;
+    width:auto;
+    display:flex;
+    justify-content: center;
+    align-items:center;
+    height:auto;
+    margin-bottom:30px;
+    border-radius:50px;
+    margin:50px;
+    overflow:scroll;
+
+
+
+
+}
+
+.player_status{
+    color:white;
+    display:flex;
+    justify-content: center;
+    align-items:center;
+    flex-direction: column;
+    padding:8px;
+    gap:2px;
+}
+
+.player_status h3,
+.player_status h4{
+    margin:2px 0;
+    line-height:1.15;
+}
+
+.player_status img{
+    width:70px;
+    height:70px;
+}
+
 
 
 main{
-    margin:0px;
+    margin-top:195px;
+    margin-bottom:195px;
     display:flex;
     justify-content: center;
     height:100vh; /* place it at the middle */
@@ -53,6 +93,7 @@ main{
 }
 
 .game{
+    margin-top:80px;
     display:flex;
     justify-content: center;
     align-items:center;
@@ -64,6 +105,7 @@ main{
 
 
 .trivia , .chat{
+    margin-top:80px;
     background-color:rgb(36, 36, 36);
     border-radius:10px;
     width:auto;

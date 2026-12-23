@@ -5,6 +5,7 @@ const sendButton = document.getElementById('send_button');
 const roomCode = localStorage.getItem('trivia_room_id');
 let chatSocket;
 let reconnectTimer;
+window.onlineRoomPlayers = new Set();
 
 function addChatMessage(message) {
   const row = document.createElement('article');
@@ -36,6 +37,14 @@ function connectChat() {
       chatList.replaceChildren();
       data.messages.forEach(addChatMessage);
     } else if (data.type === 'message') addChatMessage(data);
+    else if (data.type === 'presence_snapshot') {
+      window.onlineRoomPlayers = new Set(data.online);
+      window.dispatchEvent(new Event('room-presence-change'));
+    } else if (data.type === 'presence') {
+      if (data.online) window.onlineRoomPlayers.add(data.username);
+      else window.onlineRoomPlayers.delete(data.username);
+      window.dispatchEvent(new Event('room-presence-change'));
+    }
   });
   chatSocket.addEventListener('close', event => {
     if (event.code === 4403) {
