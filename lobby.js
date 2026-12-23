@@ -9,6 +9,11 @@ let currentRoom = null;
 document.getElementById('room_id').textContent = roomId || '—';
 function renderPlayers(room) {
   const online = window.onlineRoomPlayers || new Set([localStorage.getItem('trivia_username')]);
+  const ranking = [...room.players].sort((a, b) => (room.scores?.[b] || 0) - (room.scores?.[a] || 0));
+  const oldPositions = new Map();
+  if (pointsBox) pointsBox.querySelectorAll('.player_status').forEach(card => {
+    if (card.dataset.username) oldPositions.set(card.dataset.username, card.getBoundingClientRect());
+  });
   if (playersBox) playersBox.replaceChildren(...room.players.map(username => {
     const card=document.createElement('div'); card.className='player';
     const img=document.createElement('img');
@@ -29,15 +34,24 @@ function renderPlayers(room) {
     }
     return card;
   }));
-  if (pointsBox) pointsBox.replaceChildren(...room.players.map(username => {
+  if (pointsBox) pointsBox.replaceChildren(...ranking.map(username => {
     const status=document.createElement('div'); status.className='player_status';
+    status.dataset.username = username;
     const img=document.createElement('img');
     img.src=online.has(username) ? 'user_icon.png' : 'user_image_30opacity.png';
     img.alt=online.has(username) ? 'Online' : 'Offline';
     const name=document.createElement('h3'); name.textContent=username;
-    const points=document.createElement('h4'); points.textContent='0 pts';
+    const points=document.createElement('h4'); points.textContent=`${room.scores?.[username] || 0} pts`;
     status.append(img,name,points); return status;
   }));
+  if (pointsBox) pointsBox.querySelectorAll('.player_status').forEach(card => {
+    const old = oldPositions.get(card.dataset.username);
+    if (!old) return;
+    const next = card.getBoundingClientRect();
+    const dx = old.left - next.left;
+    const dy = old.top - next.top;
+    if (dx || dy) card.animate([{transform:`translate(${dx}px, ${dy}px)`},{transform:'translate(0, 0)'}], {duration:260, easing:'ease-out'});
+  });
 }
 window.addEventListener('room-presence-change', () => { if (currentRoom) renderPlayers(currentRoom); });
 async function refreshRoom() {
