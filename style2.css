@@ -97,8 +97,11 @@ main{
 .player_admin_controls .award_points_toggle,
 .player_admin_controls .give_turn_button{width:112px;box-sizing:border-box;}
 .player_admin_controls .kick_player{margin-left:0;}
-.give_turn_button{color:white;font-weight:bold;background:#277e7e;border:1px solid #49bcbc;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.give_turn_button{color:white;font-weight:bold;background:#277e7e;border:1px solid #277e7e;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all ease 0.15s;}
+.give_turn_button:hover:not(:disabled){background:#206969;border-color:#206969;}
+.give_turn_button:active:not(:disabled){background:#195555;border-color:#195555;}
 .give_turn_button:disabled{opacity:.65;cursor:default;}
+.give_turn_button:disabled:hover,.give_turn_button:disabled:active{background:#277e7e;border-color:#277e7e;transform:none;}
 .points_menu_wrap{position:relative;}
 .award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#343434;border:1px solid #666;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
 .award_points_toggle:hover,.award_points_menu button:hover{background:#555;}
@@ -111,6 +114,16 @@ main{
     height:100px;
     object-fit:cover;
 }
+
+.display_players img.admin_avatar,
+.display_players img.active_avatar{transform:scale(1.3);}
+
+.active_avatar_enter{animation:activePlayerEnter 0.15s ease-out both;}
+@keyframes activePlayerEnter{
+    from{transform:scale(.9);}
+    to{transform:scale(1.3);}
+}
+@media (prefers-reduced-motion:reduce){.active_avatar_enter{animation:none;}}
 
 .display_players::-webkit-scrollbar{height:8px;}
 .display_players::-webkit-scrollbar-track{background:#242424;border-radius:10px;}

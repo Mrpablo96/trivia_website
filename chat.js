@@ -52,6 +52,10 @@ function connectChat() {
   });
   chatSocket.addEventListener('close', event => {
     if (event.code === 4403) {
+      if (!window.roomRemovalNoticeShown) {
+        window.roomRemovalNoticeShown = true;
+        alert('تم طردك من الروم');
+      }
       localStorage.removeItem('trivia_room_id');
       location.href = 'game_mode.html';
       return;

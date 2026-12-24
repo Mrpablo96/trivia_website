@@ -6,23 +6,54 @@ const deleteButton = document.getElementById('delete_room');
 const leaveButton = document.getElementById('leave_room');
 const pointsBox = document.getElementById('display_player_points');
 let currentRoom = null;
+let lastActiveUsername = null;
+let removalPending = false;
+let skipRemovalAnimation = false;
 document.getElementById('room_id').textContent = roomId || '—';
 function renderPlayers(room) {
+  if (removalPending) return;
+  const remaining = new Set(room.players);
+  const removedCards = [
+    ...Array.from(playersBox?.querySelectorAll('[data-username]') || []),
+    ...Array.from(pointsBox?.querySelectorAll('[data-username]') || [])
+  ].filter(card => !remaining.has(card.dataset.username));
+  if (!skipRemovalAnimation && removedCards.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    removalPending = true;
+    const fades = removedCards.map(card => card.animate(
+      [{opacity:1}, {opacity:0}], {duration:200, easing:'ease-out', fill:'forwards'}
+    ).finished.catch(() => {}));
+    Promise.all(fades).then(() => {
+      removalPending = false;
+      skipRemovalAnimation = true;
+      if (currentRoom) renderPlayers(currentRoom);
+      skipRemovalAnimation = false;
+    });
+    return;
+  }
+  const newActiveUsername = room.active_username !== lastActiveUsername ? room.active_username : null;
+  lastActiveUsername = room.active_username;
   document.querySelectorAll('.award_points_menu').forEach(menu => menu.remove());
   const online = window.onlineRoomPlayers || new Set([localStorage.getItem('trivia_username')]);
   const ranking = room.players
     .filter(username => username !== room.admin_username)
     .sort((a, b) => (room.scores?.[b] || 0) - (room.scores?.[a] || 0));
   const oldPositions = new Map();
+  const oldLobbyPositions = new Map();
+  playersBox?.querySelectorAll('[data-username]').forEach(card => {
+    oldLobbyPositions.set(card.dataset.username, card.getBoundingClientRect());
+  });
   if (pointsBox) pointsBox.querySelectorAll('.player_status').forEach(card => {
     if (card.dataset.username) oldPositions.set(card.dataset.username, card.getBoundingClientRect());
   });
   if (playersBox) playersBox.replaceChildren(...room.players.map(username => {
     const card=document.createElement('div'); card.className='player';
+    card.dataset.username = username;
     const img=document.createElement('img');
     const isOnline = online.has(username);
-    img.src = !isOnline ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : 'user_icon.png';
+    img.src = !isOnline ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : username === room.active_username ? 'active_player.png' : 'user_icon.png';
     if (isOnline && username === room.admin_username) img.classList.add('admin_avatar');
+    if (isOnline && username === room.active_username) img.classList.add('active_avatar');
+    if (isOnline && username === newActiveUsername) img.classList.add('active_avatar_enter');
     img.alt = isOnline ? 'Online' : 'Offline';
     const label=document.createElement('h3'); label.textContent=username;
     card.append(img,label);
@@ -102,8 +133,10 @@ function renderPlayers(room) {
     const status=document.createElement('div'); status.className='player_status';
     status.dataset.username = username;
     const img=document.createElement('img');
-    img.src=!online.has(username) ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : 'user_icon.png';
+    img.src=!online.has(username) ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : username === room.active_username ? 'active_player.png' : 'user_icon.png';
     if (online.has(username) && username === room.admin_username) img.classList.add('admin_avatar');
+    if (online.has(username) && username === room.active_username) img.classList.add('active_avatar');
+    if (online.has(username) && username === newActiveUsername) img.classList.add('active_avatar_enter');
     img.alt=online.has(username) ? 'Online' : 'Offline';
     const name=document.createElement('h3'); name.textContent=username;
     const points=document.createElement('h4'); points.textContent=`${room.scores?.[username] || 0} pts`;
@@ -138,7 +171,17 @@ function renderPlayers(room) {
     const next = card.getBoundingClientRect();
     const dx = old.left - next.left;
     const dy = old.top - next.top;
-    if (dx || dy) card.animate([{transform:`translate(${dx}px, ${dy}px)`},{transform:'translate(0, 0)'}], {duration:260, easing:'ease-out'});
+    if ((dx || dy) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) card.animate([{transform:`translate(${dx}px, ${dy}px)`},{transform:'translate(0, 0)'}], {duration:220, easing:'ease-out'});
+  });
+  playersBox?.querySelectorAll('[data-username]').forEach(card => {
+    const old = oldLobbyPositions.get(card.dataset.username);
+    if (!old) return;
+    const next = card.getBoundingClientRect();
+    const dx = old.left - next.left;
+    const dy = old.top - next.top;
+    if ((dx || dy) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      card.animate([{transform:`translate(${dx}px, ${dy}px)`}, {transform:'translate(0, 0)'}], {duration:220, easing:'ease-out'});
+    }
   });
 }
 window.addEventListener('room-presence-change', () => { if (currentRoom) renderPlayers(currentRoom); });
@@ -153,6 +196,10 @@ async function refreshRoom() {
     deleteButton.hidden = !room.is_admin;
   } catch (error) {
     if (error.status === 403) {
+      if (!window.roomRemovalNoticeShown) {
+        window.roomRemovalNoticeShown = true;
+        alert('تم طردك من الروم');
+      }
       localStorage.removeItem('trivia_room_id');
       location.href = 'game_mode.html';
       return;
