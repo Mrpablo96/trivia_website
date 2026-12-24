@@ -1,6 +1,9 @@
 // Override with window.API_BASE_URL before loading this file when needed.
 const API_BASE_URL = window.API_BASE_URL || 'https://easter-robbie-requested-rotary.trycloudflare.com';
 let refreshPromise = null;
+function clearRoomSession() {
+  localStorage.removeItem('trivia_room_id');
+}
 function endSession() {
   localStorage.removeItem('trivia_token');
   localStorage.removeItem('trivia_refresh_token');

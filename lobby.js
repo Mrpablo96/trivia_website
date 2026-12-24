@@ -11,6 +11,18 @@ let currentRoom = null;
 let lastActiveUsername = null;
 let removalPending = false;
 let skipRemovalAnimation = false;
+let roomCheckPending = false;
+let leavingRoomPage = false;
+function returnToRoomSelection(message) {
+  if (leavingRoomPage) return;
+  leavingRoomPage = true;
+  clearRoomSession();
+  if (message && !window.roomRemovalNoticeShown) {
+    window.roomRemovalNoticeShown = true;
+    alert(message);
+  }
+  location.replace('game_mode.html');
+}
 document.getElementById('room_id').textContent = roomId || '—';
 function renderPlayers(room) {
   if (removalPending) return;
@@ -188,7 +200,9 @@ function renderPlayers(room) {
 }
 window.addEventListener('room-presence-change', () => { if (currentRoom) renderPlayers(currentRoom); });
 async function refreshRoom() {
-  if (!roomId) { statusBox.textContent='Create or join a room to enter the lobby.'; return; }
+  if (leavingRoomPage || roomCheckPending) return;
+  if (!roomId || localStorage.getItem('trivia_room_id') !== roomId) { returnToRoomSelection(); return; }
+  roomCheckPending = true;
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomId)}`);
     currentRoom = room;
@@ -199,30 +213,22 @@ async function refreshRoom() {
     leaveButton.hidden = room.is_admin;
   } catch (error) {
     if (error.status === 404) {
-      if (!window.roomRemovalNoticeShown) {
-        window.roomRemovalNoticeShown = true;
-        alert('تم حدف الروم من قبل ادمن الروم');
-      }
-      localStorage.removeItem('trivia_room_id');
-      location.href = 'game_mode.html';
+      returnToRoomSelection('تم حدف الروم من قبل ادمن الروم');
       return;
     }
     if (error.status === 403) {
-      if (!window.roomRemovalNoticeShown) {
-        window.roomRemovalNoticeShown = true;
-        alert('تم طردك من الروم');
-      }
-      localStorage.removeItem('trivia_room_id');
-      location.href = 'game_mode.html';
+      returnToRoomSelection('تم طردك من الروم');
       return;
     }
     statusBox.textContent = error.status===404 ? 'This room no longer exists.' : error.message;
     deleteButton.hidden=true;
+  } finally {
+    roomCheckPending = false;
   }
 }
 deleteButton.addEventListener('click', async () => {
   if (!confirm('متأكد من انهاء اللعبة ؟ سيتم حدف الروم')) return;
-  try { await api.room(`/rooms/${encodeURIComponent(roomId)}`, 'DELETE'); localStorage.removeItem('trivia_room_id'); location.href='game_mode.html'; }
+  try { await api.room(`/rooms/${encodeURIComponent(roomId)}`, 'DELETE'); returnToRoomSelection(); }
   catch (error) { statusBox.textContent=error.status===403 ? 'Only the room admin can delete it.' : error.message; }
 });
 leaveButton.addEventListener('click', async () => {
@@ -230,7 +236,7 @@ leaveButton.addEventListener('click', async () => {
   leaveButton.disabled = true;
   try {
     const result = await api.room(`/rooms/${encodeURIComponent(roomId)}/leave`, 'POST');
-    localStorage.removeItem('trivia_room_id');
+    clearRoomSession();
     statusBox.textContent = result.message;
     location.href = 'game_mode.html';
   } catch (error) {
@@ -240,3 +246,12 @@ leaveButton.addEventListener('click', async () => {
 });
 refreshRoom();
 setInterval(refreshRoom, 3000);
+window.addEventListener('pageshow', refreshRoom);
+window.addEventListener('online', refreshRoom);
+window.addEventListener('focus', refreshRoom);
+window.addEventListener('storage', event => {
+  if (event.key === 'trivia_room_id' && event.newValue !== roomId) returnToRoomSelection();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshRoom();
+});
