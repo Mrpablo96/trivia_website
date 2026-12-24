@@ -4,6 +4,8 @@ const playersBox = document.getElementById('display_players');
 const statusBox = document.getElementById('lobby_message');
 const deleteButton = document.getElementById('delete_room');
 const leaveButton = document.getElementById('leave_room');
+leaveButton.hidden = true;
+deleteButton.textContent = 'انهاء الروم';
 const pointsBox = document.getElementById('display_player_points');
 let currentRoom = null;
 let lastActiveUsername = null;
@@ -194,6 +196,7 @@ async function refreshRoom() {
     statusBox.textContent = `${room.name} · ${room.players.length}/${room.capacity} players`;
     renderPlayers(room);
     deleteButton.hidden = !room.is_admin;
+    leaveButton.hidden = room.is_admin;
   } catch (error) {
     if (error.status === 404) {
       if (!window.roomRemovalNoticeShown) {
@@ -218,7 +221,7 @@ async function refreshRoom() {
   }
 }
 deleteButton.addEventListener('click', async () => {
-  if (!confirm('Delete this room for everyone?')) return;
+  if (!confirm('متأكد من انهاء اللعبة ؟ سيتم حدف الروم')) return;
   try { await api.room(`/rooms/${encodeURIComponent(roomId)}`, 'DELETE'); localStorage.removeItem('trivia_room_id'); location.href='game_mode.html'; }
   catch (error) { statusBox.textContent=error.status===403 ? 'Only the room admin can delete it.' : error.message; }
 });
