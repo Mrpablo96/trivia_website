@@ -127,6 +127,10 @@ input:hover{
     background-color:rgb(225, 225, 225);
 }
 #log_in{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
     color:white;
     font-weight: bold;
     border:none;
