@@ -398,12 +398,10 @@ button:active{
     background-color: rgb(29, 189, 189);
 }
 
-#catagory:hover{
-    background-color:rgb(59, 130, 130);
-    
-}
+#catagory:hover,
 #catagory:active{
-    background-color:rgba(156, 255, 255, 0.853);
+    background-color:rgb(29, 189, 189);
+    transform:none;
 }
 
 .navigation_bar a:hover{

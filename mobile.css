@@ -50,10 +50,12 @@
     .room_options a { width: min(100%, 500px); }
     .join_room, .create_room { width: 100%; height: auto; min-height: 180px; padding: 16px; }
     .join_room img, .create_room img { max-width: 100%; max-height: 180px; width: auto; height: auto; object-fit: contain; }
+    .room_options .join_room img { width: 140px; max-height: 140px; }
     .room_options .join_room h1, .room_options .create_room h1 {
         transform: none; font-size: clamp(22px, 5vw, 28px); line-height: 1.2;
         margin: 0 0 12px; text-align: center;
     }
+    .room_options .create_room h1 { margin-top: 16px; margin-bottom: 8px; }
     .form_row { flex-wrap: wrap; }
     .form_row input { max-width: 100%; }
     .cmd_buttons { flex-wrap: wrap; gap: 10px; }
