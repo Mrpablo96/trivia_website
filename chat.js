@@ -11,7 +11,8 @@ function addChatMessage(message) {
   const row = document.createElement('article');
   row.className = 'chat_message';
   const avatar = document.createElement('img');
-  avatar.src = 'user_icon.png'; avatar.alt = '';
+  avatar.src = message.is_admin ? 'admin2.png' : 'user_icon.png'; avatar.alt = '';
+  if (message.is_admin) avatar.classList.add('chat_admin_avatar');
   const body = document.createElement('div'); body.className = 'chat_message_body';
   const heading = document.createElement('div'); heading.className = 'chat_message_heading';
   const name = document.createElement('strong'); name.textContent = message.username;

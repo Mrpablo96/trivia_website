@@ -45,3 +45,11 @@ document.getElementById('delete_account').addEventListener('click', async () => 
     location.href = 'index.html';
   } catch (error) { showFormMessage(message, error.message); }
 });
+document.getElementById('logout_account').addEventListener('click', () => {
+  localStorage.removeItem('trivia_token');
+  localStorage.removeItem('trivia_refresh_token');
+  localStorage.removeItem('trivia_username');
+  clearRoomSession();
+  sessionStorage.removeItem('trivia_notice');
+  location.replace('log_in.html');
+});

@@ -30,6 +30,7 @@
     .trivia h3 { font-size: clamp(18px, 4vw, 28px); }
     .chat { height: min(620px, 78vh); min-height: 380px; }
     .display_players { transform: none; gap: 10px; padding: 6px 0; }
+    .display_players .player { flex: 0 0 112px; width: 112px; }
     .display_players img { margin-top: 0; width: 68px; height: 68px; }
     .display_players img.admin_avatar, .display_players img.active_avatar { width: 68px; height: 68px; }
     #room_header { display: flex; flex-wrap: wrap; gap: 6px; }

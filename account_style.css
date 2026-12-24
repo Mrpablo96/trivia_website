@@ -177,6 +177,21 @@ input:hover{
     transform:scale(1.08);
 }
 
+#logout_account{
+    color:white;
+    font-weight:bold;
+    border:none;
+    background-color:rgb(70,70,70);
+    border-radius:10px;
+    height:30px;
+    width:125px;
+    cursor:pointer;
+    font-family:dubai;
+    transition:all ease 0.15s;
+}
+#logout_account:hover{background-color:rgb(90,90,90);transform:scale(1.08);}
+#logout_account:active{background-color:rgb(50,50,50);}
+
 #submit:active{
     background-color: rgb(27, 95, 95);
 }

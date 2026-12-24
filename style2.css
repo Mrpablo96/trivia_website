@@ -8,13 +8,13 @@ body{
 }
 
 header{
-    height:125px;
+    height:auto;
 }
 
 
 .navigation_bar{
     width:100%;
-    height:100%;
+    min-height:125px;
     background-color:rgb(16, 16, 16);
     display:flex;
     align-items: center;
@@ -22,6 +22,26 @@ header{
 
 
 }
+
+.display_player_points{
+    background-color:#242424;
+    width:fit-content;
+    max-width:calc(100% - 32px);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin:50px auto;
+    padding:20px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border-radius:50px;
+    box-sizing:border-box;
+}
+.player_status{color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;flex:0 0 auto;}
+.player_status_placeholder{position:relative;top:-20px;}
+.player_status img{width:70px;height:70px;}
+.player_status img.admin_avatar,.player_status img.active_avatar{transform:scale(1.3);}
+.player_status h3,.player_status h4{margin:1px 0;line-height:1.15;}
 
 .navigation_bar a{
     margin-top:20px;
@@ -86,11 +106,14 @@ main{
 }
 
 .player{
-    flex:0 0 auto;
+    flex:0 0 132px;
+    width:132px;
+    min-width:0;
     text-align:center;
     color:white;
     position:relative;
 }
+.player h3{overflow-wrap:anywhere;}
 
 .player_admin_controls{display:flex;flex-direction:column;align-items:center;gap:5px;}
 .player_admin_controls .kick_player,
@@ -103,8 +126,9 @@ main{
 .give_turn_button:disabled{opacity:.65;cursor:default;}
 .give_turn_button:disabled:hover,.give_turn_button:disabled:active{background:#277e7e;border-color:#277e7e;transform:none;}
 .points_menu_wrap{position:relative;}
-.award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#343434;border:1px solid #666;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
-.award_points_toggle:hover,.award_points_menu button:hover{background:#555;}
+.award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#7ad39d;border:1px solid #7ad39d;border-radius:10px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all 0.15s ease;}
+.award_points_toggle:hover,.award_points_menu button:hover{background:#62b182;border-color:#62b182;}
+.award_points_toggle:active,.award_points_menu button:active{background:#53936c;border-color:#53936c;}
 .award_points_menu{position:fixed;z-index:1000;display:flex;flex-direction:column;gap:3px;min-width:112px;padding:5px;background:#202020;border:1px solid #555;border-radius:8px;box-shadow:0 5px 16px #0009;}
 .award_points_menu[hidden]{display:none;}
 
@@ -157,6 +181,7 @@ main{
 }
 .chat_message{display:flex;align-items:flex-start;gap:10px;}
 .chat_message img{width:36px;height:36px;object-fit:cover;border-radius:50%;}
+.chat_message img.chat_admin_avatar{transform:scale(1.3);}
 .chat_message_body{min-width:0;}
 .chat_message_heading{display:flex;align-items:baseline;gap:9px;}
 .chat_message_heading strong{color:#fff;font-size:15px;}
@@ -203,6 +228,9 @@ main{
     margin-left:10px;
     cursor:pointer;
 }
+.kick_player{transition:all ease 0.15s;}
+.kick_player:hover{background-color:rgb(243, 122, 122);}
+.player_admin_controls button:hover:not(:disabled){transform:scale(1.08);}
 
 @media (max-width: 900px){
     main{height:auto; min-height:100vh; padding:20px 0;}
@@ -286,7 +314,8 @@ button:active{
 }
 
 #confirm_button{
-    margin-left:210px;
+    margin:0;
+    text-decoration:none;
     border:none;
     background-color:rgb(29, 189, 189);
     color:white;
@@ -298,6 +327,9 @@ button:active{
     font-size:20px;
 
 }
+
+.trivia > a{display:block;width:fit-content;margin:8px auto 0;text-decoration:none;}
+.trivia > a:hover,.trivia > a:visited{ text-decoration:none; }
 
 #confirm_button:hover{
     background-color:rgb(24, 133, 133);
