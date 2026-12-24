@@ -1,5 +1,5 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || 'https://determining-louis-chapters-controlled.trycloudflare.com';
+const API_BASE_URL = window.API_BASE_URL || 'https://easter-robbie-requested-rotary.trycloudflare.com';
 let refreshPromise = null;
 function endSession() {
   localStorage.removeItem('trivia_token');
