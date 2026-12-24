@@ -1,0 +1,69 @@
+@media (max-width: 900px) {
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; margin: 0; }
+    body { min-height: 100vh; background-attachment: fixed; }
+    header { height: auto; }
+    .navigation_bar {
+        width: 100%; height: auto; min-height: 58px; padding: 6px 12px;
+        gap: 8px; flex-wrap: wrap; justify-content: flex-start; overflow: visible; margin: 0;
+    }
+    .navigation_bar #pablo_image { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
+    .navigation_bar a { margin: 0; padding: 7px 9px; font-size: 18px; }
+    .navigation_bar a:hover { transform: none; }
+    .display_player_points {
+        width: fit-content; max-width: calc(100% - 24px); margin: 12px auto 0;
+        padding: 8px 12px; gap: 8px; overflow-x: auto;
+    }
+    .player_status { padding: 6px; }
+    .player_status_placeholder { top: 0; }
+    .player_status img { width: 52px; height: 52px; }
+    .player_status img.admin_avatar, .player_status img.active_avatar { width: 52px; height: 52px; }
+    .player_status h3 { font-size: 15px; }
+    .player_status h4 { font-size: 12px; }
+    main { height: auto; min-height: 0; margin: 0; padding: 18px 12px; }
+    .game {
+        width: 100%; margin: 0; padding: 0; gap: 16px;
+        flex-direction: column; align-items: center;
+    }
+    .trivia, .chat { width: min(100%, 600px); margin: 0; padding: 16px; }
+    .trivia h1 { font-size: clamp(25px, 6vw, 40px); overflow-wrap: anywhere; }
+    .trivia h3 { font-size: clamp(18px, 4vw, 28px); }
+    .chat { height: min(620px, 78vh); min-height: 380px; }
+    .display_players { transform: none; gap: 10px; padding: 6px 0; }
+    .display_players img { margin-top: 0; width: 68px; height: 68px; }
+    .display_players img.admin_avatar, .display_players img.active_avatar { width: 68px; height: 68px; }
+    #room_header { display: flex; flex-wrap: wrap; gap: 6px; }
+    #room_header button { margin: 2px; }
+    .message_area { gap: 8px; }
+    .message_area input { min-width: 0; width: 0; flex: 1; }
+    #send_button { width: 70px; flex-shrink: 0; }
+    .keys { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 8px 0; }
+    .keys #catagory { grid-column: 1 / -1; width: 100%; }
+    .keys a, .keys button { width: 100%; min-width: 0; }
+    .keys button { font-size: 14px; }
+    .button_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 0; }
+    .answer { min-width: 0; gap: 5px; }
+    .answer span { font-size: 18px; }
+    .button_grid button { width: 100%; min-width: 0; font-size: 14px; }
+    #confirm_button { display: block; margin: 8px auto 0; max-width: 100%; }
+    .room_options { margin: 0; padding: 0; gap: 16px; flex-direction: column; align-items: center; }
+    .room_options a { width: min(100%, 500px); }
+    .join_room, .create_room { width: 100%; height: auto; min-height: 180px; padding: 16px; }
+    .join_room img, .create_room img { max-width: 100%; max-height: 180px; width: auto; height: auto; object-fit: contain; }
+    .create_room h1 { transform: none; font-size: 28px; }
+    .form_row { flex-wrap: wrap; }
+    .form_row input { max-width: 100%; }
+    .cmd_buttons { flex-wrap: wrap; gap: 10px; }
+    #account_image { display: block; margin: 0 auto; }
+    footer { width: 100%; }
+    .footer_images img { width: min(35vw, 150px); height: auto; }
+    footer h1 { transform: none; font-size: 25px; }
+}
+
+@media (max-width: 480px) {
+    .navigation_bar a { font-size: 16px; padding: 6px; }
+    .trivia, .chat { padding: 12px; }
+    .button_grid { grid-template-columns: 1fr; }
+    .form_row { flex-direction: column; align-items: stretch; }
+    .form_row input { width: 100%; height: 36px; }
+}
