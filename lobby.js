@@ -107,6 +107,7 @@ function renderPlayers(room) {
         option.type = 'button';
         option.textContent = `+${amount}`;
         option.addEventListener('click', async () => {
+          if (!confirm(`سيتم اضافة ${amount} نقطة , متأكد من الاختيار ؟ لا يمكن التراجع عن القرار لاحقا !`)) return;
           option.disabled = true;
           try {
             await api.room(`/rooms/${encodeURIComponent(roomId)}/scores/increase`, 'POST', {username, points:amount});
