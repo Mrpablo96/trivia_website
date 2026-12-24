@@ -41,7 +41,7 @@ document.getElementById('delete_account').addEventListener('click', async () => 
   if (!confirm('هل أنت متأكد من حذف الحساب؟ سيتم حذف الحساب والغرف التي أنشأتها.')) return;
   try {
     await api.room('/users/me', 'DELETE');
-    localStorage.removeItem('trivia_token'); localStorage.removeItem('trivia_username'); localStorage.removeItem('trivia_room_id');
+    localStorage.removeItem('trivia_token'); localStorage.removeItem('trivia_refresh_token'); localStorage.removeItem('trivia_username'); localStorage.removeItem('trivia_room_id');
     location.href = 'index.html';
   } catch (error) { showFormMessage(message, error.message); }
 });

@@ -24,8 +24,10 @@ function addChatMessage(message) {
   chatList.append(row); chatList.scrollTop = chatList.scrollHeight;
 }
 
-function connectChat() {
+async function connectChat() {
   if (!roomCode || !chatList) return;
+  try { await api.room(`/rooms/${encodeURIComponent(roomCode)}`); }
+  catch { return; }
   const token = localStorage.getItem('trivia_token');
   if (!token) { location.href = 'log_in.html'; return; }
   const scheme = API_BASE_URL.startsWith('https:') ? 'wss:' : 'ws:';
@@ -51,6 +53,15 @@ function connectChat() {
     }
   });
   chatSocket.addEventListener('close', event => {
+    if (event.code === 4404) {
+      if (!window.roomRemovalNoticeShown) {
+        window.roomRemovalNoticeShown = true;
+        alert('تم حدف الروم من قبل ادمن الروم');
+      }
+      localStorage.removeItem('trivia_room_id');
+      location.href = 'game_mode.html';
+      return;
+    }
     if (event.code === 4403) {
       if (!window.roomRemovalNoticeShown) {
         window.roomRemovalNoticeShown = true;

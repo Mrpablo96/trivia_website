@@ -1,4 +1,9 @@
 const authForm = document.getElementById('auth_form');
+const sessionNotice = sessionStorage.getItem('trivia_notice');
+if (sessionNotice && authForm) {
+  showFormMessage(document.getElementById('form_message'), sessionNotice);
+  sessionStorage.removeItem('trivia_notice');
+}
 if (authForm) authForm.addEventListener('submit', async event => {
   event.preventDefault();
   const username = document.getElementById('username').value.trim();

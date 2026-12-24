@@ -195,6 +195,15 @@ async function refreshRoom() {
     renderPlayers(room);
     deleteButton.hidden = !room.is_admin;
   } catch (error) {
+    if (error.status === 404) {
+      if (!window.roomRemovalNoticeShown) {
+        window.roomRemovalNoticeShown = true;
+        alert('تم حدف الروم من قبل ادمن الروم');
+      }
+      localStorage.removeItem('trivia_room_id');
+      location.href = 'game_mode.html';
+      return;
+    }
     if (error.status === 403) {
       if (!window.roomRemovalNoticeShown) {
         window.roomRemovalNoticeShown = true;
