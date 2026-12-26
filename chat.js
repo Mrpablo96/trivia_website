@@ -17,6 +17,59 @@ let chatSocket;
 let reconnectTimer;
 window.onlineRoomPlayers = new Set();
 
+function setQuestionInteraction(canPlay) {
+  document.querySelectorAll('.keys a[href]').forEach(link => {
+    link.inert = !canPlay;
+    link.setAttribute('aria-disabled', String(!canPlay));
+    link.querySelectorAll('button').forEach(button => { button.disabled = !canPlay; });
+  });
+  document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
+    button.disabled = !canPlay;
+  });
+  document.querySelectorAll('a:has(#confirm_button)').forEach(link => {
+    link.inert = !canPlay;
+  });
+}
+setQuestionInteraction(false);
+if (chatInput) chatInput.disabled = true;
+if (sendButton) sendButton.disabled = true;
+
+const pageName = location.pathname.split('/').pop();
+const questionPage = /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(pageName);
+const boardPage = pageName === 'trivia.html';
+let closeQuestionButton;
+if (questionPage) {
+  closeQuestionButton = document.createElement('button');
+  closeQuestionButton.type = 'button';
+  closeQuestionButton.textContent = 'العودة للوحة الأسئلة';
+  closeQuestionButton.hidden = true;
+  closeQuestionButton.addEventListener('click', async () => {
+    closeQuestionButton.disabled = true;
+    try {
+      await api.room(`/rooms/${encodeURIComponent(roomCode)}/question/close`, 'POST');
+      location.replace('trivia.html');
+    } catch (error) {
+      alert(error.message);
+      closeQuestionButton.disabled = false;
+    }
+  });
+  document.querySelector('.trivia')?.append(closeQuestionButton);
+  document.getElementById('confirm_button')?.closest('a')?.addEventListener('click', event => {
+    event.preventDefault();
+  });
+}
+
+function syncLiveQuestion(room) {
+  if (!boardPage && !questionPage) return;
+  const live = room.current_question;
+  if (live && /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(live)) {
+    if (pageName !== live) location.replace(live);
+  } else if (questionPage) {
+    location.replace('trivia.html');
+  }
+  if (closeQuestionButton) closeQuestionButton.hidden = !room.is_admin;
+}
+
 function formatSystemMessage(element, content) {
   element.dir = 'rtl';
   const segments = /"[^"\n]*"|[A-Za-z0-9]+(?:[ _.-][A-Za-z0-9]+)*/g;
@@ -116,15 +169,19 @@ async function refreshTurnPermission() {
   if (!roomCode) return;
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
+    syncLiveQuestion(room);
     const canChat = room.is_admin || room.is_turn;
     imageButton.hidden = !room.is_admin;
     chatInput.disabled = !canChat;
     sendButton.disabled = !canChat;
     chatInput.placeholder = canChat ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
-    document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
-      button.disabled = !room.is_turn;
-    });
-  } catch {}
+    setQuestionInteraction(room.is_turn === true);
+  } catch {
+    setQuestionInteraction(false);
+    chatInput.disabled = true;
+    sendButton.disabled = true;
+    imageButton.hidden = true;
+  }
 }
 
 function sendChatMessage() {

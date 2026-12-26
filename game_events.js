@@ -18,10 +18,14 @@ document.querySelectorAll('.keys a[href]').forEach(link => {
   link.addEventListener('click', async event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (!eventRoomId) { location.href = link.href; return; }
+    if (!eventRoomId) return;
     try {
       const room = await api.room(`/rooms/${encodeURIComponent(eventRoomId)}`);
-      if (room.is_turn) await api.room(`/rooms/${encodeURIComponent(eventRoomId)}/events/question`, 'POST', details);
+      if (!room.is_turn) {
+        setQuestionInteraction(false);
+        return;
+      }
+      await api.room(`/rooms/${encodeURIComponent(eventRoomId)}/events/question`, 'POST', details);
       location.href = link.href;
     } catch (error) { showEventError(error); }
   });
@@ -30,6 +34,15 @@ document.querySelectorAll('.keys a[href]').forEach(link => {
 const currentQuestion = questionDetails(location.pathname);
 let selectedOption = null;
 let answerPending = false;
+if (currentQuestion) document.getElementById('confirm_button')?.addEventListener('click', event => {
+  event.preventDefault();
+  if (!selectedOption) {
+    showEventError(new Error('اختر إجابة أولاً'));
+    return;
+  }
+  const status = document.getElementById('lobby_message');
+  if (status) status.textContent = 'تم اختيار الإجابة، انتظر قرار الأدمن';
+});
 if (currentQuestion) document.querySelectorAll('.button_grid .answer').forEach(answer => {
   const button = answer.querySelector('button');
   const option = answer.querySelector('span')?.textContent.trim().replace(':', '');
