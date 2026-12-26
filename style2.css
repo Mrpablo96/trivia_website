@@ -201,6 +201,7 @@ main{
 .keys a[aria-disabled="true"] button{opacity:.6;cursor:default;transform:none;}
 .keys a[data-result="correct"] button{background-color:#238447;color:white;opacity:1;}
 .keys a[data-result="wrong"] button{background-color:#b73540;color:white;opacity:1;}
+.keys a[data-result] button{cursor:default;transform:none;}
 button[hidden]{display:none;}
 
 .message_area input{

@@ -19,9 +19,10 @@ window.onlineRoomPlayers = new Set();
 
 function setQuestionInteraction(canPlay) {
   document.querySelectorAll('.keys a[href]').forEach(link => {
-    link.inert = !canPlay;
-    link.setAttribute('aria-disabled', String(!canPlay));
-    link.querySelectorAll('button').forEach(button => { button.disabled = !canPlay; });
+    const enabled = canPlay && !link.dataset.result;
+    link.inert = !enabled;
+    link.setAttribute('aria-disabled', String(!enabled));
+    link.querySelectorAll('button').forEach(button => { button.disabled = !enabled; });
   });
   document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
     button.disabled = !canPlay || Boolean(window.confirmedAnswer);
@@ -50,6 +51,7 @@ function syncLiveQuestion(room) {
       link.removeAttribute('title');
     }
   });
+  if (boardPage) setQuestionInteraction(room.is_turn === true);
   const live = room.current_question;
   if (live && /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(live)) {
     if (pageName !== live) location.replace(live);
