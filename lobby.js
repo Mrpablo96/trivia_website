@@ -140,6 +140,23 @@ function renderPlayers(room) {
         }
       });
       controls.append(turnButton);
+      if (room.active_username === username) {
+        const wrongAnswer = document.createElement('button');
+        wrongAnswer.type = 'button';
+        wrongAnswer.className = 'wrong_answer_button';
+        wrongAnswer.textContent = 'اجابة خاطئة';
+        wrongAnswer.addEventListener('click', async () => {
+          wrongAnswer.disabled = true;
+          try {
+            await api.room(`/rooms/${encodeURIComponent(roomId)}/turn/end`, 'POST', {username});
+            await refreshRoom();
+          } catch (error) {
+            statusBox.textContent = error.message;
+            wrongAnswer.disabled = false;
+          }
+        });
+        controls.append(wrongAnswer);
+      }
       card.append(controls);
     }
     return card;

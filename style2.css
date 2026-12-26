@@ -125,6 +125,9 @@ main{
 .give_turn_button:active:not(:disabled){background:#195555;border-color:#195555;}
 .give_turn_button:disabled{opacity:.65;cursor:default;}
 .give_turn_button:disabled:hover,.give_turn_button:disabled:active{background:#277e7e;border-color:#277e7e;transform:none;}
+.player_admin_controls .wrong_answer_button{width:112px;box-sizing:border-box;background:#b83d45;border:1px solid #b83d45;color:white;font-weight:bold;border-radius:8px;padding:5px 8px;cursor:pointer;font-family:inherit;transition:all .15s ease;}
+.wrong_answer_button:hover{background:#983139;border-color:#983139;}
+.wrong_answer_button:active{background:#812931;border-color:#812931;}
 .points_menu_wrap{position:relative;}
 .award_points_toggle,.award_points_menu button{color:white;font-weight:bold;background:#7ad39d;border:1px solid #7ad39d;border-radius:10px;padding:5px 8px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all 0.15s ease;}
 .award_points_toggle:hover,.award_points_menu button:hover{background:#62b182;border-color:#62b182;}
