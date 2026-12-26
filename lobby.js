@@ -189,14 +189,6 @@ function renderPlayers(room) {
     statusCards.push(placeholder);
   }
   if (pointsBox) pointsBox.replaceChildren(...statusCards);
-  document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
-    button.disabled = !room.is_turn;
-    const link = button.closest('a');
-    if (link && button.id === 'confirm_button') {
-      link.classList.toggle('spectator_disabled', !room.is_turn);
-      link.onclick = event => { if (!room.is_turn) event.preventDefault(); };
-    }
-  });
   if (pointsBox) pointsBox.querySelectorAll('.player_status').forEach(card => {
     const old = oldPositions.get(card.dataset.username);
     if (!old) return;

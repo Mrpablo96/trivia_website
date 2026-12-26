@@ -24,7 +24,7 @@ function setQuestionInteraction(canPlay) {
     link.querySelectorAll('button').forEach(button => { button.disabled = !canPlay; });
   });
   document.querySelectorAll('.button_grid button, #confirm_button').forEach(button => {
-    button.disabled = !canPlay;
+    button.disabled = !canPlay || Boolean(window.confirmedAnswer);
   });
   document.querySelectorAll('a:has(#confirm_button)').forEach(link => {
     link.inert = !canPlay;
@@ -37,28 +37,6 @@ if (sendButton) sendButton.disabled = true;
 const pageName = location.pathname.split('/').pop();
 const questionPage = /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(pageName);
 const boardPage = pageName === 'trivia.html';
-let closeQuestionButton;
-if (questionPage) {
-  closeQuestionButton = document.createElement('button');
-  closeQuestionButton.type = 'button';
-  closeQuestionButton.textContent = 'العودة للوحة الأسئلة';
-  closeQuestionButton.hidden = true;
-  closeQuestionButton.addEventListener('click', async () => {
-    closeQuestionButton.disabled = true;
-    try {
-      await api.room(`/rooms/${encodeURIComponent(roomCode)}/question/close`, 'POST');
-      location.replace('trivia.html');
-    } catch (error) {
-      alert(error.message);
-      closeQuestionButton.disabled = false;
-    }
-  });
-  document.querySelector('.trivia')?.append(closeQuestionButton);
-  document.getElementById('confirm_button')?.closest('a')?.addEventListener('click', event => {
-    event.preventDefault();
-  });
-}
-
 function syncLiveQuestion(room) {
   if (!boardPage && !questionPage) return;
   const live = room.current_question;
@@ -67,7 +45,7 @@ function syncLiveQuestion(room) {
   } else if (questionPage) {
     location.replace('trivia.html');
   }
-  if (closeQuestionButton) closeQuestionButton.hidden = !room.is_admin;
+  if (questionPage) window.applyConfirmedAnswer?.(room.selected_option);
 }
 
 function formatSystemMessage(element, content) {

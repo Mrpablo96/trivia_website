@@ -32,30 +32,26 @@ document.querySelectorAll('.keys a[href]').forEach(link => {
 });
 
 const currentQuestion = questionDetails(location.pathname);
-let selectedOption = null;
 let answerPending = false;
-if (currentQuestion) document.getElementById('confirm_button')?.addEventListener('click', event => {
-  event.preventDefault();
-  if (!selectedOption) {
-    showEventError(new Error('اختر إجابة أولاً'));
-    return;
-  }
-  const status = document.getElementById('lobby_message');
-  if (status) status.textContent = 'تم اختيار الإجابة، انتظر قرار الأدمن';
-});
+window.applyConfirmedAnswer = option => {
+  window.confirmedAnswer = option || null;
+  document.querySelectorAll('.button_grid .answer').forEach(answer => {
+    const label = answer.querySelector('span')?.textContent.trim().replace(':', '');
+    answer.querySelector('button')?.setAttribute('aria-pressed', String(Boolean(option) && label === option));
+  });
+};
 if (currentQuestion) document.querySelectorAll('.button_grid .answer').forEach(answer => {
   const button = answer.querySelector('button');
   const option = answer.querySelector('span')?.textContent.trim().replace(':', '');
   if (!button || !['A','B','C','D'].includes(option)) return;
   button.addEventListener('click', async () => {
-    if (!eventRoomId || button.disabled || answerPending || selectedOption === option) return;
+    if (!eventRoomId || button.disabled || answerPending || window.confirmedAnswer) return;
+    if (!confirm('هل ترغب في تأكيد الاجابة ؟ لايمكن التراجع عن القرار لاحقا')) return;
     answerPending = true;
     try {
       await api.room(`/rooms/${encodeURIComponent(eventRoomId)}/events/answer`, 'POST', {...currentQuestion, option});
-      selectedOption = option;
-      document.querySelectorAll('.button_grid .answer button').forEach(candidate => {
-        candidate.setAttribute('aria-pressed', String(candidate === button));
-      });
+      window.applyConfirmedAnswer(option);
+      setQuestionInteraction(true);
     } catch (error) { showEventError(error); }
     finally { answerPending = false; }
   });
