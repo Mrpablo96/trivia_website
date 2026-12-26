@@ -182,6 +182,9 @@ main{
 .chat_message{display:flex;align-items:flex-start;gap:10px;}
 .chat_message img{width:36px;height:36px;object-fit:cover;border-radius:50%;}
 .chat_message img.chat_admin_avatar{transform:scale(1.3);}
+.system_message{background:#30383d;border-left:3px solid #7ad39d;border-radius:6px;padding:7px;}
+.system_message .chat_message_heading strong{color:#7ad39d;}
+.button_grid button[aria-pressed="true"]{outline:2px solid #1dbdbd;}
 .chat_message_body{min-width:0;}
 .chat_message_heading{display:flex;align-items:baseline;gap:9px;}
 .chat_message_heading strong{color:#fff;font-size:15px;}
