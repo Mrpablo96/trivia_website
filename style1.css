@@ -260,6 +260,9 @@ main{
 .chat_message_heading strong{color:#fff;font-size:15px;}
 .chat_message_heading time{color:#aaa;font-size:11px;}
 .chat_message_body p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#e4e4e4;}
+#send_image_button{background:#277e7e;color:white;border:0;border-radius:10px;padding:8px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+#send_image_button[hidden],.message_area input[type=file][hidden]{display:none;}
+.chat_shared_image{display:block;max-width:min(100%,320px);max-height:300px;object-fit:contain;border-radius:8px;margin-top:5px;}
 
 #send_button{
     background-color:rgb(29, 189, 189);

@@ -2,6 +2,16 @@ requireLogin();
 const chatList = document.getElementById('chat_messages');
 const chatInput = document.querySelector('.message_area input');
 const sendButton = document.getElementById('send_button');
+const imageButton = document.createElement('button');
+imageButton.type = 'button';
+imageButton.id = 'send_image_button';
+imageButton.textContent = 'ارسال صورة';
+imageButton.hidden = true;
+const imagePicker = document.createElement('input');
+imagePicker.type = 'file';
+imagePicker.accept = 'image/png,image/jpeg,image/webp';
+imagePicker.hidden = true;
+sendButton?.after(imageButton, imagePicker);
 const roomCode = localStorage.getItem('trivia_room_id');
 let chatSocket;
 let reconnectTimer;
@@ -39,7 +49,15 @@ function addChatMessage(message) {
   const content = document.createElement('p');
   if (message.is_system) formatSystemMessage(content, message.content);
   else { content.dir = 'auto'; content.textContent = message.content; }
-  heading.append(name, time); body.append(heading, content); row.append(avatar, body);
+  heading.append(name, time); body.append(heading);
+  if (message.image && /^data:image\/(png|jpeg|webp);base64,/.test(message.image)) {
+    const image = document.createElement('img');
+    image.className = 'chat_shared_image';
+    image.alt = 'صورة مرسلة من الأدمن';
+    image.src = message.image;
+    body.append(image);
+  } else body.append(content);
+  row.append(avatar, body);
   chatList.append(row); chatList.scrollTop = chatList.scrollHeight;
 }
 
@@ -99,6 +117,7 @@ async function refreshTurnPermission() {
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
     const canChat = room.is_admin || room.is_turn;
+    imageButton.hidden = !room.is_admin;
     chatInput.disabled = !canChat;
     sendButton.disabled = !canChat;
     chatInput.placeholder = canChat ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
@@ -118,6 +137,24 @@ function sendChatMessage() {
 }
 
 sendButton?.addEventListener('click', sendChatMessage);
+imageButton.addEventListener('click', () => imagePicker.click());
+imagePicker.addEventListener('change', () => {
+  const file = imagePicker.files[0];
+  imagePicker.value = '';
+  if (!file || imageButton.hidden) return;
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) {
+    alert('اختر صورة PNG أو JPEG أو WebP بحجم لا يتجاوز 2 MB');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (!imageButton.hidden && chatSocket?.readyState === WebSocket.OPEN)
+      chatSocket.send(JSON.stringify({image: reader.result}));
+    else alert('تعذر إرسال الصورة. تحقق من اتصال الشات.');
+  };
+  reader.onerror = () => alert('تعذر قراءة الصورة.');
+  reader.readAsDataURL(file);
+});
 chatInput?.addEventListener('keydown', event => {
   if (event.key === 'Enter') { event.preventDefault(); sendChatMessage(); }
 });
