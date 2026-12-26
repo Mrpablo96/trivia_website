@@ -265,6 +265,8 @@ main{
 #send_image_button[hidden],.message_area input[type=file][hidden]{display:none;}
 .chat_shared_image{display:block;width:300px;height:300px;max-width:100%;object-fit:contain;border-radius:8px;margin-top:5px;}
 .keys a[aria-disabled="true"] button{opacity:.6;cursor:default;transform:none;}
+.keys a[data-result="correct"] button{background-color:#238447;color:white;opacity:1;}
+.keys a[data-result="wrong"] button{background-color:#b73540;color:white;opacity:1;}
 button[hidden]{display:none;}
 
 #send_button{

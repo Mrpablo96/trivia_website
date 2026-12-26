@@ -39,6 +39,17 @@ const questionPage = /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(pageName);
 const boardPage = pageName === 'trivia.html';
 function syncLiveQuestion(room) {
   if (!boardPage && !questionPage) return;
+  if (boardPage) document.querySelectorAll('.keys a[href]').forEach(link => {
+    const filename = new URL(link.href).pathname.split('/').pop();
+    const result = room.question_results?.[filename];
+    if (result === 'correct' || result === 'wrong') {
+      link.dataset.result = result;
+      link.title = result === 'correct' ? 'إجابة صحيحة' : 'إجابة خاطئة';
+    } else {
+      delete link.dataset.result;
+      link.removeAttribute('title');
+    }
+  });
   const live = room.current_question;
   if (live && /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(live)) {
     if (pageName !== live) location.replace(live);
