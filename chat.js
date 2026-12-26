@@ -7,6 +7,21 @@ let chatSocket;
 let reconnectTimer;
 window.onlineRoomPlayers = new Set();
 
+function formatSystemMessage(element, content) {
+  element.dir = 'rtl';
+  const segments = /"[^"\n]*"|[A-Za-z0-9]+(?:[ _.-][A-Za-z0-9]+)*/g;
+  let end = 0;
+  for (const match of content.matchAll(segments)) {
+    element.append(document.createTextNode(content.slice(end, match.index)));
+    const isolated = document.createElement('bdi');
+    isolated.dir = 'auto';
+    isolated.textContent = match[0];
+    element.append(isolated);
+    end = match.index + match[0].length;
+  }
+  element.append(document.createTextNode(content.slice(end)));
+}
+
 function addChatMessage(message) {
   const row = document.createElement('article');
   row.className = 'chat_message';
@@ -16,12 +31,14 @@ function addChatMessage(message) {
   if (message.is_admin) avatar.classList.add('chat_admin_avatar');
   const body = document.createElement('div'); body.className = 'chat_message_body';
   const heading = document.createElement('div'); heading.className = 'chat_message_heading';
-  const name = document.createElement('strong'); name.textContent = message.username;
+  const name = document.createElement('strong'); name.dir = 'auto'; name.textContent = message.username;
   const time = document.createElement('time');
   const date = new Date(message.created_at);
   time.dateTime = message.created_at;
   time.textContent = date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  const content = document.createElement('p'); content.textContent = message.content;
+  const content = document.createElement('p');
+  if (message.is_system) formatSystemMessage(content, message.content);
+  else { content.dir = 'auto'; content.textContent = message.content; }
   heading.append(name, time); body.append(heading, content); row.append(avatar, body);
   chatList.append(row); chatList.scrollTop = chatList.scrollHeight;
 }
