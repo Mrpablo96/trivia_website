@@ -1,5 +1,5 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || 'https://colin-authentication-organisms-fired.trycloudflare.com';
+const API_BASE_URL = window.API_BASE_URL || 'https://baseline-hollywood-minister-hollow.trycloudflare.com';
 let refreshPromise = null;
 function clearRoomSession() {
   localStorage.removeItem('trivia_room_id');
