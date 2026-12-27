@@ -64,9 +64,9 @@ function renderPlayers(room) {
     card.dataset.username = username;
     const img=document.createElement('img');
     const isOnline = online.has(username);
-    img.src = !isOnline ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : username === room.active_username ? 'active_player.png' : 'user_icon.png';
+    img.src = !isOnline ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : username === room.active_username && !room.turn_expired ? 'active_player.png' : 'user_icon.png';
     if (isOnline && username === room.admin_username) img.classList.add('admin_avatar');
-    if (isOnline && username === room.active_username) img.classList.add('active_avatar');
+    if (isOnline && username === room.active_username && !room.turn_expired) img.classList.add('active_avatar');
     if (isOnline && username === newActiveUsername) img.classList.add('active_avatar_enter');
     img.alt = isOnline ? 'Online' : 'Offline';
     const label=document.createElement('h3'); label.textContent=username;
@@ -127,7 +127,7 @@ function renderPlayers(room) {
       const turnButton = document.createElement('button');
       turnButton.type = 'button';
       turnButton.className = 'give_turn_button';
-      turnButton.textContent = room.active_username === username ? 'الدور معه' : 'اعطاء الدور';
+      turnButton.textContent = room.active_username === username ? (room.turn_expired ? 'بانتظار القرار' : 'الدور معه') : 'اعطاء الدور';
       turnButton.disabled = room.active_username === username;
       turnButton.addEventListener('click', async () => {
         turnButton.disabled = true;
@@ -165,9 +165,9 @@ function renderPlayers(room) {
     const status=document.createElement('div'); status.className='player_status';
     status.dataset.username = username;
     const img=document.createElement('img');
-    img.src=!online.has(username) ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : username === room.active_username ? 'active_player.png' : 'user_icon.png';
+    img.src=!online.has(username) ? 'user_image_30opacity.png' : username === room.admin_username ? 'admin2.png' : username === room.active_username && !room.turn_expired ? 'active_player.png' : 'user_icon.png';
     if (online.has(username) && username === room.admin_username) img.classList.add('admin_avatar');
-    if (online.has(username) && username === room.active_username) img.classList.add('active_avatar');
+    if (online.has(username) && username === room.active_username && !room.turn_expired) img.classList.add('active_avatar');
     if (online.has(username) && username === newActiveUsername) img.classList.add('active_avatar_enter');
     img.alt=online.has(username) ? 'Online' : 'Offline';
     const name=document.createElement('h3'); name.textContent=username;

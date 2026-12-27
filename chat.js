@@ -38,6 +38,47 @@ if (sendButton) sendButton.disabled = true;
 const pageName = location.pathname.split('/').pop();
 const questionPage = /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(pageName);
 const boardPage = pageName === 'trivia.html';
+let timerState = null;
+let timerDisplay;
+if (questionPage) {
+  timerDisplay = document.createElement('div');
+  timerDisplay.className = 'question_timer';
+  timerDisplay.setAttribute('role', 'timer');
+  timerDisplay.dir = 'rtl';
+  document.querySelector('.trivia h3, .trivia h1')?.insertAdjacentElement('afterend', timerDisplay);
+}
+
+function updateQuestionTimer() {
+  if (!timerState || !timerDisplay) return;
+  const {deadline, offset, confirmed, isAdmin} = timerState;
+  if (confirmed) {
+    timerDisplay.textContent = 'تم تأكيد الإجابة، بانتظار قرار الأدمن';
+    return;
+  }
+  if (!deadline) {
+    timerDisplay.textContent = '';
+    return;
+  }
+  const seconds = Math.max(0, Math.ceil(deadline - (Date.now() / 1000 + offset)));
+  timerDisplay.textContent = seconds > 0
+    ? `الوقت المتبقي: ${seconds} ثانية`
+    : 'انتهى الوقت، بانتظار قرار الأدمن';
+  timerDisplay.classList.toggle('timer_expired', seconds === 0);
+  if (seconds === 0) {
+    setQuestionInteraction(false);
+    if (!isAdmin) {
+      chatInput.disabled = true;
+      sendButton.disabled = true;
+    }
+  }
+}
+
+function canUseTurn(room) {
+  if (!room.is_turn) return false;
+  if (room.answer_confirmed || !room.question_deadline || !timerState) return true;
+  return Date.now() / 1000 + timerState.offset < room.question_deadline;
+}
+
 function syncLiveQuestion(room) {
   if (!boardPage && !questionPage) return;
   if (boardPage) {
@@ -74,8 +115,18 @@ function syncLiveQuestion(room) {
   } else if (questionPage) {
     location.replace('trivia.html');
   }
-  if (questionPage) window.applyConfirmedAnswer?.(room.selected_option);
+  if (questionPage) {
+    timerState = {
+      deadline: room.question_deadline,
+      offset: room.server_time - Date.now() / 1000,
+      confirmed: room.answer_confirmed,
+      isAdmin: room.is_admin
+    };
+    window.applyConfirmedAnswer?.(room.selected_option);
+    updateQuestionTimer();
+  }
 }
+if (questionPage) setInterval(updateQuestionTimer, 200);
 
 function formatSystemMessage(element, content) {
   element.dir = 'rtl';
@@ -177,12 +228,13 @@ async function refreshTurnPermission() {
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
     syncLiveQuestion(room);
-    const canChat = room.is_admin || room.is_turn;
+    const canPlay = canUseTurn(room);
+    const canChat = room.is_admin || canPlay;
     imageButton.hidden = !room.is_admin;
     chatInput.disabled = !canChat;
     sendButton.disabled = !canChat;
     chatInput.placeholder = canChat ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
-    setQuestionInteraction(room.is_turn === true);
+    setQuestionInteraction(canPlay);
   } catch {
     setQuestionInteraction(false);
     chatInput.disabled = true;
