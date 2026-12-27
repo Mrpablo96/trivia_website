@@ -19,7 +19,7 @@ window.onlineRoomPlayers = new Set();
 
 function setQuestionInteraction(canPlay) {
   document.querySelectorAll('.keys a[href]').forEach(link => {
-    const enabled = canPlay && !link.dataset.result;
+    const enabled = canPlay && !['correct', 'wrong'].includes(link.dataset.result) && link.dataset.blocked !== 'true';
     link.inert = !enabled;
     link.setAttribute('aria-disabled', String(!enabled));
     link.querySelectorAll('button').forEach(button => { button.disabled = !enabled; });
@@ -40,12 +40,28 @@ const questionPage = /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(pageName);
 const boardPage = pageName === 'trivia.html';
 function syncLiveQuestion(room) {
   if (!boardPage && !questionPage) return;
+  if (boardPage) {
+    const heading = document.querySelector('.trivia h1');
+    const blocked = new Set(room.blocked_questions || []);
+    const canSteal = Object.entries(room.question_results || {})
+      .some(([question, result]) => result === 'retry' && !blocked.has(question));
+    if (heading) {
+      heading.setAttribute('aria-live', 'polite');
+      heading.dir = 'rtl';
+      heading.textContent = !room.is_turn ? (room.active_username
+        ? `دور الاعب : ${room.active_username} , انتظر دورك للاجابة`
+        : 'انتظر دورك للاجابة')
+        : canSteal ? '! لديك الفرصة لسرقة اجابة السؤال البرتقالي'
+        : '! دورك اختر سؤال';
+    }
+  }
   if (boardPage) document.querySelectorAll('.keys a[href]').forEach(link => {
     const filename = new URL(link.href).pathname.split('/').pop();
     const result = room.question_results?.[filename];
-    if (result === 'correct' || result === 'wrong') {
+    link.dataset.blocked = String((room.blocked_questions || []).includes(filename));
+    if (result === 'correct' || result === 'wrong' || result === 'retry') {
       link.dataset.result = result;
-      link.title = result === 'correct' ? 'إجابة صحيحة' : 'إجابة خاطئة';
+      link.title = result === 'correct' ? 'إجابة صحيحة' : result === 'retry' ? 'محاولة أخرى متاحة' : 'إجابة خاطئة';
     } else {
       delete link.dataset.result;
       link.removeAttribute('title');
