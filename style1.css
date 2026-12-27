@@ -264,7 +264,7 @@ main{
 #send_image_button:hover{background:#206969;transform:scale(1.05);}
 #send_image_button[hidden],.message_area input[type=file][hidden]{display:none;}
 .chat_shared_image{display:block;width:300px;height:300px;max-width:100%;object-fit:contain;border-radius:8px;margin-top:5px;}
-.question_timer{color:#7ad39d;font-weight:bold;font-size:1.1rem;margin:8px 0;}
+.question_timer{color:#7ad39d;font-weight:bold;font-size:1.1rem;margin:8px 0;text-align:center;}
 .question_timer.timer_expired{color:#ffad66;}
 .keys a[aria-disabled="true"] button{opacity:.6;cursor:default;transform:none;}
 .keys a[data-result="correct"] button{background-color:#238447;color:white;opacity:1;}
