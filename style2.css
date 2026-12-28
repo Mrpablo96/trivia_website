@@ -352,6 +352,12 @@ button:active{
     font-size:20px;
 
 }
+#brawler_img{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-left:30px
+}
 
 .trivia > a{display:block;width:fit-content;margin:8px auto 0;text-decoration:none;}
 .trivia > a:hover,.trivia > a:visited{ text-decoration:none; }
