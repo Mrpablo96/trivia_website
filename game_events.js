@@ -32,6 +32,47 @@ document.querySelectorAll('.keys a[href]').forEach(link => {
 });
 
 const currentQuestion = questionDetails(location.pathname);
+
+// Keep English names and numbers in their own left-to-right runs inside Arabic text.
+function isolateLatinText(element) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    if (!walker.currentNode.parentElement.closest('bdi, script, style')) nodes.push(walker.currentNode);
+  }
+  for (const node of nodes) {
+    const text = node.textContent;
+    const matches = [...text.matchAll(/[A-Za-z0-9]+(?:[ ._-][A-Za-z0-9]+)*/g)];
+    if (!matches.length) continue;
+    const fragment = document.createDocumentFragment();
+    let end = 0;
+    for (const match of matches) {
+      fragment.append(text.slice(end, match.index));
+      const run = document.createElement('bdi');
+      run.dir = 'ltr';
+      run.textContent = match[0];
+      fragment.append(run);
+      end = match.index + match[0].length;
+    }
+    fragment.append(text.slice(end));
+    node.replaceWith(fragment);
+  }
+}
+
+if (currentQuestion?.category === 1) {
+  document.querySelector('.trivia')?.classList.add('mixed_question');
+  document.querySelectorAll('.trivia h1, .trivia h3, .button_grid .answer button').forEach(element => {
+    element.dir = /[\u0600-\u06ff]/.test(element.textContent) ? 'rtl' : 'auto';
+    isolateLatinText(element);
+  });
+}
+if (location.pathname.endsWith('/trivia.html')) {
+  const category = document.querySelector('.keys #catagory');
+  if (category) {
+    category.dir = 'rtl';
+    isolateLatinText(category);
+  }
+}
 let answerPending = false;
 window.applyConfirmedAnswer = option => {
   window.confirmedAnswer = option || null;

@@ -189,6 +189,12 @@ main{
 .system_message .chat_message_heading strong{color:#7ad39d;}
 .system_message .chat_message_body p{direction:rtl;text-align:start;unicode-bidi:isolate;}
 .button_grid button[aria-pressed="true"]{outline:2px solid #1dbdbd;}
+.mixed_question h1{line-height:1.5;text-align:center;unicode-bidi:isolate;}
+.mixed_question .button_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.mixed_question .answer{min-width:0;}
+.mixed_question .answer button{width:100%;min-width:0;height:auto;min-height:40px;padding:8px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;}
+.mixed_question bdi,.keys #catagory bdi{unicode-bidi:isolate;}
+@media(max-width:480px){.mixed_question .button_grid{grid-template-columns:1fr;}}
 .chat_message_body{min-width:0;}
 .chat_message_heading{display:flex;align-items:baseline;gap:9px;}
 .chat_message_heading strong{color:#fff;font-size:15px;}
