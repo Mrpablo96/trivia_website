@@ -59,7 +59,7 @@ function isolateLatinText(element) {
   }
 }
 
-if (currentQuestion?.category === 1) {
+if (currentQuestion && [1, 4].includes(currentQuestion.category)) {
   document.querySelector('.trivia')?.classList.add('mixed_question');
   document.querySelectorAll('.trivia h1, .trivia h3, .button_grid .answer button').forEach(element => {
     element.dir = /[\u0600-\u06ff]/.test(element.textContent) ? 'rtl' : 'auto';

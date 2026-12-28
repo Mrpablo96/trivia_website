@@ -359,6 +359,13 @@ button:active{
     margin-left:30px
 }
 
+#map_image{
+    display:block;
+    margin:12px auto;
+    max-width:100%;
+    object-fit:contain;
+}
+
 .trivia > a{display:block;width:fit-content;margin:8px auto 0;text-decoration:none;}
 .trivia > a:hover,.trivia > a:visited{ text-decoration:none; }
 
