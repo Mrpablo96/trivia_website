@@ -1,7 +1,7 @@
 requireLogin();
 const soundFiles = {
   denied: 'denied.mp3', leave: 'leave.mp3', points: 'points.mp3',
-  admin: 'admin.mp3', message: 'message.mp3', join: 'join.mp3', wrong: 'wrong.mp3'
+  admin: 'admin.mp3', message: 'message.mp3', join: 'join.mp3', wrong: 'wrong.mp3', finish: 'finish.mp3'
 };
 let soundContext;
 const soundBuffers = new Map();
@@ -41,6 +41,16 @@ async function playGameSound(name) {
 }
 document.addEventListener('pointerdown', unlockSounds, {capture:true});
 document.addEventListener('keydown', unlockSounds, {capture:true});
+function finishGame(message) {
+  if (window.gameFinishing || !message) return;
+  window.gameFinishing = true;
+  playGameSound('finish');
+  setTimeout(() => {
+    clearRoomSession();
+    alert(message);
+    location.replace('game_mode.html');
+  }, 400);
+}
 const chatList = document.getElementById('chat_messages');
 const chatInput = document.querySelector('.message_area input');
 const sendButton = document.getElementById('send_button');
@@ -250,6 +260,7 @@ async function connectChat() {
       if (!data.is_system) playGameSound(data.is_admin ? 'admin' : 'message');
     }
     else if (data.type === 'game_sound') playGameSound(data.sound);
+    else if (data.type === 'game_ended') finishGame(data.message);
     else if (data.type === 'error') {
       const status = document.getElementById('lobby_message');
       if (status) status.textContent = data.detail;
@@ -264,6 +275,7 @@ async function connectChat() {
     }
   });
   chatSocket.addEventListener('close', event => {
+    if (window.gameFinishing || event.code === 4410) return;
     if (event.code === 4404) {
       if (!window.roomRemovalNoticeShown) {
         window.roomRemovalNoticeShown = true;
@@ -290,6 +302,7 @@ async function refreshTurnPermission() {
   if (!roomCode) return;
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
+    if (room.end_message) { finishGame(room.end_message); return; }
     syncLiveQuestion(room);
     const canPlay = canUseTurn(room);
     const canChat = room.is_admin || canPlay;

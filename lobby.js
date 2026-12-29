@@ -5,7 +5,7 @@ const statusBox = document.getElementById('lobby_message');
 const deleteButton = document.getElementById('delete_room');
 const leaveButton = document.getElementById('leave_room');
 leaveButton.hidden = true;
-deleteButton.textContent = 'انهاء الروم';
+deleteButton.textContent = 'انهاء اللعبة';
 const pointsBox = document.getElementById('display_player_points');
 let currentRoom = null;
 let lastActiveUsername = null;
@@ -215,6 +215,7 @@ async function refreshRoom() {
   roomCheckPending = true;
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomId)}`);
+    if (room.end_message) { finishGame(room.end_message); return; }
     currentRoom = room;
     document.getElementById('room_id').textContent = room.id;
     statusBox.textContent = `${room.name} · ${room.players.length}/${room.capacity} players`;
@@ -237,8 +238,11 @@ async function refreshRoom() {
   }
 }
 deleteButton.addEventListener('click', async () => {
-  if (!confirm('متأكد من انهاء اللعبة ؟ سيتم حدف الروم')) return;
-  try { await api.room(`/rooms/${encodeURIComponent(roomId)}`, 'DELETE'); returnToRoomSelection(); }
+  if (!confirm('متأكد من انهاء اللعبة ؟ سيتم إعلان الفائز')) return;
+  try {
+    const result = await api.room(`/rooms/${encodeURIComponent(roomId)}`, 'DELETE');
+    finishGame(result.end_message);
+  }
   catch (error) { statusBox.textContent=error.status===403 ? 'Only the room admin can delete it.' : error.message; }
 });
 leaveButton.addEventListener('click', async () => {
