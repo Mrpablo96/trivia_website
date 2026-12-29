@@ -267,6 +267,7 @@ main{
 .question_timer{color:#7ad39d;font-weight:bold;font-size:1.1rem;margin:8px 0;text-align:center;}
 .question_timer.timer_expired{color:#ffad66;}
 .keys a[aria-disabled="true"] button{opacity:.6;cursor:default;transform:none;}
+.keys a[aria-disabled="true"] button,.button_grid button:disabled{pointer-events:none;}
 .keys a[data-result="correct"] button{background-color:#238447;color:white;opacity:1;}
 .keys a[data-result="wrong"] button{background-color:#b73540;color:white;opacity:1;}
 .keys a[data-result="correct"] button,.keys a[data-result="wrong"] button{cursor:default;transform:none;}

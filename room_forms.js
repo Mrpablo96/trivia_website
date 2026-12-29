@@ -15,6 +15,6 @@ if (joinForm) joinForm.addEventListener('submit', async e => {
   e.preventDefault();
   const code = document.getElementById('ID').value.trim();
   if (!/^\d{6}$/.test(code)) return showFormMessage(message, 'Enter the six digit room code.');
-  try { const room = await api.room(`/rooms/${encodeURIComponent(code)}/join`, 'POST'); localStorage.setItem('trivia_room_id', room.id); location.href='trivia.html'; }
+  try { const room = await api.room(`/rooms/${encodeURIComponent(code)}/join`, 'POST'); localStorage.setItem('trivia_room_id', room.id); sessionStorage.setItem('trivia_join_sound', '1'); location.href='trivia.html'; }
   catch (error) { showFormMessage(message, error.status === 404 ? 'Room not found.' : error.status === 409 ? 'This room is full.' : error.message); }
 });

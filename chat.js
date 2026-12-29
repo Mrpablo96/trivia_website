@@ -1,4 +1,46 @@
 requireLogin();
+const soundFiles = {
+  denied: 'denied.mp3', leave: 'leave.mp3', points: 'points.mp3',
+  admin: 'admin.mp3', message: 'message.mp3', join: 'join.mp3', wrong: 'wrong.mp3'
+};
+let soundContext;
+const soundBuffers = new Map();
+function unlockSounds() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  soundContext ||= new AudioContextClass();
+  if (soundContext.state === 'suspended') {
+    soundContext.resume().then(playPendingJoin).catch(() => {});
+  } else playPendingJoin();
+}
+function playPendingJoin() {
+  if (sessionStorage.getItem('trivia_join_sound') === '1') {
+    sessionStorage.removeItem('trivia_join_sound');
+    playGameSound('join');
+  }
+}
+async function playGameSound(name) {
+  if (!soundFiles[name] || !soundContext || soundContext.state !== 'running') return;
+  try {
+    if (!soundBuffers.has(name)) {
+      const loading = fetch(`sounds/${soundFiles[name]}`).then(response => {
+        if (!response.ok) throw new Error('Sound unavailable');
+        return response.arrayBuffer();
+      }).then(bytes => soundContext.decodeAudioData(bytes));
+      soundBuffers.set(name, loading);
+      loading.catch(() => soundBuffers.delete(name));
+    }
+    const buffer = await soundBuffers.get(name);
+    const source = soundContext.createBufferSource();
+    const volume = soundContext.createGain();
+    volume.gain.value = 0.5;
+    source.buffer = buffer;
+    source.connect(volume).connect(soundContext.destination);
+    source.start();
+  } catch {}
+}
+document.addEventListener('pointerdown', unlockSounds, {capture:true});
+document.addEventListener('keydown', unlockSounds, {capture:true});
 const chatList = document.getElementById('chat_messages');
 const chatInput = document.querySelector('.message_area input');
 const sendButton = document.getElementById('send_button');
@@ -20,7 +62,8 @@ window.onlineRoomPlayers = new Set();
 function setQuestionInteraction(canPlay) {
   document.querySelectorAll('.keys a[href]').forEach(link => {
     const enabled = canPlay && !['correct', 'wrong'].includes(link.dataset.result) && link.dataset.blocked !== 'true';
-    link.inert = !enabled;
+    link.inert = false;
+    link.tabIndex = enabled ? 0 : -1;
     link.setAttribute('aria-disabled', String(!enabled));
     link.querySelectorAll('button').forEach(button => { button.disabled = !enabled; });
   });
@@ -32,6 +75,21 @@ function setQuestionInteraction(canPlay) {
   });
 }
 setQuestionInteraction(false);
+document.addEventListener('click', event => {
+  const link = event.target.closest('.keys a[aria-disabled="true"]');
+  const answer = event.target.closest('.button_grid .answer');
+  if (link || answer?.querySelector('button:disabled')) {
+    event.preventDefault();
+    event.stopPropagation();
+    playGameSound('denied');
+  }
+}, true);
+document.addEventListener('auxclick', event => {
+  if (event.target.closest('.keys a[aria-disabled="true"]')) {
+    event.preventDefault();
+    playGameSound('denied');
+  }
+}, true);
 if (chatInput) chatInput.disabled = true;
 if (sendButton) sendButton.disabled = true;
 
@@ -187,7 +245,11 @@ async function connectChat() {
     if (data.type === 'history') {
       chatList.replaceChildren();
       data.messages.forEach(addChatMessage);
-    } else if (data.type === 'message') addChatMessage(data);
+    } else if (data.type === 'message') {
+      addChatMessage(data);
+      if (!data.is_system) playGameSound(data.is_admin ? 'admin' : 'message');
+    }
+    else if (data.type === 'game_sound') playGameSound(data.sound);
     else if (data.type === 'error') {
       const status = document.getElementById('lobby_message');
       if (status) status.textContent = data.detail;
