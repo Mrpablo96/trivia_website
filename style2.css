@@ -353,10 +353,26 @@ button:active{
 
 }
 #brawler_img{
-    align-items: center;
-    justify-content: center;
-    display: flex;
-    margin-left:30px
+    display:block;
+    width:min(100%, 500px);
+    max-width:100%;
+    height:auto;
+    max-height:300px;
+    object-fit:contain;
+    margin:12px auto;
+}
+.sound_enable_button{
+    align-self:center;
+    margin:4px auto;
+    padding:5px 10px;
+    border:1px solid #777;
+    border-radius:8px;
+    background:#353535;
+    color:white;
+    cursor:pointer;
+}
+.sound_enable_button[hidden]{
+    display:none;
 }
 
 #map_image{

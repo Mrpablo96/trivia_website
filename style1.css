@@ -266,6 +266,8 @@ main{
 .chat_shared_image{display:block;width:300px;height:300px;max-width:100%;object-fit:contain;border-radius:8px;margin-top:5px;}
 .question_timer{color:#7ad39d;font-weight:bold;font-size:1.1rem;margin:8px 0;text-align:center;}
 .question_timer.timer_expired{color:#ffad66;}
+.sound_enable_button{align-self:center;margin:4px auto;padding:5px 10px;border:1px solid #777;border-radius:8px;background:#353535;color:white;cursor:pointer;}
+.sound_enable_button[hidden]{display:none;}
 .keys a[aria-disabled="true"] button{opacity:.6;cursor:default;transform:none;}
 .keys a[aria-disabled="true"] button,.button_grid button:disabled{pointer-events:none;}
 .keys a[data-result="correct"] button{background-color:#238447;color:white;opacity:1;}

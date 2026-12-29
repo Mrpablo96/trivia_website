@@ -1,10 +1,25 @@
 requireLogin();
 const soundFiles = {
-  denied: 'denied.mp3', leave: 'leave.mp3', points: 'points.mp3',
+  denied: 'denied.mp3', leave: 'leave.mp3', points: 'join.mp3',
   admin: 'admin.mp3', message: 'message.mp3', join: 'join.mp3', wrong: 'wrong.mp3', finish: 'finish.mp3'
 };
 let soundContext;
 const soundBuffers = new Map();
+let soundEnableButton;
+function initializeSounds() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  soundContext = new AudioContextClass();
+  soundEnableButton = document.createElement('button');
+  soundEnableButton.type = 'button';
+  soundEnableButton.className = 'sound_enable_button';
+  soundEnableButton.textContent = 'تفعيل الصوت';
+  soundEnableButton.addEventListener('click', unlockSounds);
+  document.querySelector('.message_area')?.before(soundEnableButton);
+  const update = () => { soundEnableButton.hidden = soundContext.state === 'running'; };
+  soundContext.addEventListener('statechange', update);
+  update();
+}
 function unlockSounds() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return;
@@ -20,17 +35,22 @@ function playPendingJoin() {
   }
 }
 async function playGameSound(name) {
-  if (!soundFiles[name] || !soundContext || soundContext.state !== 'running') return;
+  if (!soundFiles[name] || !soundContext) return;
   try {
-    if (!soundBuffers.has(name)) {
-      const loading = fetch(`sounds/${soundFiles[name]}`).then(response => {
+    if (soundContext.state !== 'running') {
+      await Promise.race([soundContext.resume(), new Promise(resolve => setTimeout(resolve, 1000))]);
+      if (soundContext.state !== 'running') return;
+    }
+    const file = soundFiles[name];
+    if (!soundBuffers.has(file)) {
+      const loading = fetch(`sounds/${file}`).then(response => {
         if (!response.ok) throw new Error('Sound unavailable');
         return response.arrayBuffer();
       }).then(bytes => soundContext.decodeAudioData(bytes));
-      soundBuffers.set(name, loading);
-      loading.catch(() => soundBuffers.delete(name));
+      soundBuffers.set(file, loading);
+      loading.catch(() => soundBuffers.delete(file));
     }
-    const buffer = await soundBuffers.get(name);
+    const buffer = await soundBuffers.get(file);
     const source = soundContext.createBufferSource();
     const volume = soundContext.createGain();
     volume.gain.value = 0.5;
@@ -41,6 +61,7 @@ async function playGameSound(name) {
 }
 document.addEventListener('pointerdown', unlockSounds, {capture:true});
 document.addEventListener('keydown', unlockSounds, {capture:true});
+initializeSounds();
 function finishGame(message) {
   if (window.gameFinishing || !message) return;
   window.gameFinishing = true;
