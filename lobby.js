@@ -102,14 +102,12 @@ function renderPlayers(room) {
         }
         pointsToggle.setAttribute('aria-expanded', String(!menu.hidden));
       });
-      const stealAward = room.current_question_is_steal && room.active_username === username;
-      const stealBase = stealAward ? room.current_question_value * 2 : null;
-      for (const amount of stealAward ? [stealBase] : [200, 400, 600, 800, 1000]) {
+      for (const amount of [200, 400, 600, 800, 1000]) {
         const option = document.createElement('button');
         option.type = 'button';
-        option.textContent = `+${stealAward ? amount / 2 : amount}`;
+        option.textContent = `+${amount}`;
         option.addEventListener('click', async () => {
-          if (!confirm(`سيتم اضافة ${stealAward ? amount / 2 : amount} نقطة , متأكد من الاختيار ؟ لا يمكن التراجع عن القرار لاحقا !`)) return;
+          if (!confirm(`سيتم اضافة ${amount} نقطة , متأكد من الاختيار ؟ لا يمكن التراجع عن القرار لاحقا !`)) return;
           option.disabled = true;
           try {
             await api.room(`/rooms/${encodeURIComponent(roomId)}/scores/increase`, 'POST', {username, points:amount});

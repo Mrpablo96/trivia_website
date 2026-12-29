@@ -40,12 +40,7 @@ const questionPage = /^[1-5]_(200|400|600|800|1000)(_2)?\.html$/.test(pageName);
 const boardPage = pageName === 'trivia.html';
 let timerState = null;
 let timerDisplay;
-let valueDisplay;
 if (questionPage) {
-  valueDisplay = document.createElement('div');
-  valueDisplay.className = 'question_timer';
-  valueDisplay.dir = 'rtl';
-  document.querySelector('.trivia h3, .trivia h1')?.insertAdjacentElement('afterend', valueDisplay);
   timerDisplay = document.createElement('div');
   timerDisplay.className = 'question_timer';
   timerDisplay.setAttribute('role', 'timer');
@@ -88,34 +83,27 @@ function syncLiveQuestion(room) {
   if (!boardPage && !questionPage) return;
   if (boardPage) {
     const heading = document.querySelector('.trivia h1');
-    const blocked = new Set(room.blocked_questions || []);
-    const canSteal = Object.entries(room.question_results || {})
-      .some(([question, result]) => result === 'retry' && !blocked.has(question));
     if (heading) {
       heading.setAttribute('aria-live', 'polite');
       heading.dir = 'rtl';
       heading.textContent = !room.is_turn ? (room.active_username
         ? `دور الاعب : ${room.active_username} , انتظر دورك للاجابة`
         : 'انتظر دورك للاجابة')
-        : canSteal && room.steals_remaining > 0 ? '! لديك الفرصة لسرقة اجابة السؤال البرتقالي'
         : '! دورك اختر سؤال';
     }
   }
   if (boardPage) document.querySelectorAll('.keys a[href]').forEach(link => {
     const filename = new URL(link.href).pathname.split('/').pop();
     const result = room.question_results?.[filename];
-    const hideOrange = result === 'retry' && room.steals_remaining === 0 && !room.is_admin;
-    link.style.visibility = hideOrange ? 'hidden' : '';
-    link.setAttribute('aria-hidden', String(hideOrange));
-    link.dataset.blocked = String(hideOrange || (room.blocked_questions || []).includes(filename));
+    link.dataset.blocked = 'false';
     const points = Number(filename.split('_')[1]?.split('.')[0]);
     const button = link.querySelector('button');
     if (button && Number.isFinite(points)) {
-      button.textContent = String((room.discounted_questions || []).includes(filename) ? points / 2 : points);
+      button.textContent = String(points);
     }
-    if (result === 'correct' || result === 'wrong' || result === 'retry') {
+    if (result === 'correct' || result === 'wrong') {
       link.dataset.result = result;
-      link.title = result === 'correct' ? 'إجابة صحيحة' : result === 'retry' ? 'محاولة أخرى متاحة' : 'إجابة خاطئة';
+      link.title = result === 'correct' ? 'إجابة صحيحة' : 'إجابة خاطئة';
     } else {
       delete link.dataset.result;
       link.removeAttribute('title');
@@ -129,11 +117,6 @@ function syncLiveQuestion(room) {
     location.replace('trivia.html');
   }
   if (questionPage) {
-    if (valueDisplay) {
-      valueDisplay.textContent = room.current_question_is_steal
-        ? `قيمة السؤال بعد السرقة: ${room.current_question_value} نقطة` : '';
-      valueDisplay.hidden = !room.current_question_is_steal;
-    }
     timerState = {
       deadline: room.question_deadline,
       offset: room.server_time - Date.now() / 1000,

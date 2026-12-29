@@ -7,7 +7,7 @@ if (createForm) createForm.addEventListener('submit', async e => {
   const name = document.getElementById('room_name').value.trim();
   const capacity = Number(document.getElementById('members_number').value);
   if (name.length < 3 || name.length > 20) return showFormMessage(message, 'Room name must be 3–20 characters.');
-  if (!Number.isInteger(capacity) || capacity < 2 || capacity > 10) return showFormMessage(message, 'Choose 2–10 players.');
+  if (!Number.isInteger(capacity) || capacity < 2 || capacity > 11) return showFormMessage(message, 'Choose 2–11 members.');
   try { const room = await api.room('/rooms', 'POST', {name, capacity}); localStorage.setItem('trivia_room_id', room.id); location.href='trivia.html'; }
   catch (error) { showFormMessage(message, error.message); }
 });
