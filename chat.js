@@ -134,7 +134,8 @@ if (questionPage) {
   timerDisplay.className = 'question_timer';
   timerDisplay.setAttribute('role', 'timer');
   timerDisplay.dir = 'rtl';
-  document.querySelector('.trivia h3, .trivia h1')?.insertAdjacentElement('afterend', timerDisplay);
+  const timerAnchor = document.querySelector('.trivia .category_image') || document.querySelector('.trivia h3, .trivia h1');
+  timerAnchor?.insertAdjacentElement('afterend', timerDisplay);
 }
 
 function updateQuestionTimer() {

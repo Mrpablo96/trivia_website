@@ -1,0 +1,39 @@
+.footer_images {
+    display: flex;
+    direction: ltr;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px clamp(12px, 4vw, 64px);
+}
+
+.footer_images figure {
+    width: clamp(72px, 18vw, 200px);
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.footer_images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer_images figcaption {
+    color: white;
+    font-size: clamp(12px, 2.8vw, 18px);
+    overflow-wrap: anywhere;
+}
+
+.trivia .category_image {
+    display: block;
+    width: clamp(80px, 22vw, 140px);
+    max-width: 100%;
+    height: auto;
+    margin: 8px auto 12px;
+    object-fit: contain;
+}
