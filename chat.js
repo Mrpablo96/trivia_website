@@ -86,6 +86,20 @@ imagePicker.accept = 'image/png,image/jpeg,image/webp';
 imagePicker.hidden = true;
 sendButton?.after(imageButton, imagePicker);
 const roomCode = localStorage.getItem('trivia_room_id');
+const roomRecovery = document.createElement('div');
+roomRecovery.className = 'room_recovery';
+roomRecovery.hidden = true;
+const recoveryText = document.createElement('p');
+recoveryText.textContent = 'تعذر الاتصال بالسيرفر. يمكنك العودة لاختيار الروم والمحاولة لاحقاً.';
+const recoveryButton = document.createElement('button');
+recoveryButton.type = 'button';
+recoveryButton.textContent = 'العودة لاختيار الروم';
+recoveryButton.addEventListener('click', () => {
+  clearRoomSession();
+  location.replace('game_mode.html');
+});
+roomRecovery.append(recoveryText, recoveryButton);
+document.querySelector('.message_area')?.before(roomRecovery);
 let chatSocket;
 let reconnectTimer;
 window.onlineRoomPlayers = new Set();
@@ -324,6 +338,7 @@ async function refreshTurnPermission() {
   if (!roomCode) return;
   try {
     const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
+    roomRecovery.hidden = true;
     if (room.end_message) { finishGame(room.end_message); return; }
     syncLiveQuestion(room);
     const canPlay = canUseTurn(room);
@@ -333,7 +348,8 @@ async function refreshTurnPermission() {
     sendButton.disabled = !canChat;
     chatInput.placeholder = canChat ? 'اكتب رسالتك...' : 'انتظر حتى يعطيك المشرف الدور';
     setQuestionInteraction(canPlay);
-  } catch {
+  } catch (error) {
+    roomRecovery.hidden = Boolean(error.status);
     setQuestionInteraction(false);
     chatInput.disabled = true;
     sendButton.disabled = true;
