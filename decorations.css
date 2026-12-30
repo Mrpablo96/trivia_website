@@ -26,6 +26,8 @@
 .footer_images figcaption {
     color: white;
     font-size: clamp(12px, 2.8vw, 18px);
+    font-family: Dubai, Tahoma, Arial, sans-serif;
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
 #watch_img{
@@ -34,11 +36,6 @@
     max-width: 100%;
     height: auto;
     margin: 12px auto;
-}
-
-footer h1,
-.footer_images figcaption {
-    font-family: "Berlin Sans FB Demi", "Berlin Sans FB", sans-serif;
 }
 
 .trivia .category_image {
