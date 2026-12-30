@@ -22,6 +22,11 @@ header{
 
 
 }
+#watch_img{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
 
 .navigation_bar a{
     margin-top:20px;

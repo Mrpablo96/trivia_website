@@ -65,6 +65,11 @@
     .footer_images img { width: min(35vw, 150px); height: auto; }
     footer h1 { transform: none; font-size: 25px; }
 }
+#watch_img{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
 
 @media (max-width: 480px) {
     .navigation_bar a { font-size: 16px; padding: 6px; }
