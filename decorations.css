@@ -31,9 +31,9 @@
 
 .trivia .category_image {
     display: block;
-    width: clamp(80px, 22vw, 140px);
+    width: clamp(125px, 32vw, 220px);
     max-width: 100%;
     height: auto;
-    margin: 8px auto 12px;
+    margin: 0 auto 10px;
     object-fit: contain;
 }
