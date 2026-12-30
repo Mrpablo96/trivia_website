@@ -1,5 +1,5 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || 'https://democrats-participating-ham-landscape.trycloudflare.com';
+const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8100';
 let refreshPromise = null;
 function clearRoomSession() {
   localStorage.removeItem('trivia_room_id');
