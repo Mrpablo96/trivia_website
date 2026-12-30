@@ -29,6 +29,11 @@
     overflow-wrap: anywhere;
 }
 
+footer h1,
+.footer_images figcaption {
+    font-family: "Berlin Sans FB Demi", "Berlin Sans FB", sans-serif;
+}
+
 .trivia .category_image {
     display: block;
     width: clamp(125px, 32vw, 220px);
