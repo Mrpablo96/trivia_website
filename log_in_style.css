@@ -118,8 +118,13 @@ main{
     border:none;
     background-color:rgb(29, 189, 189);
     border-radius:10px;
-    height: 30px;
-    width: 125px;
+    min-height: 36px;
+    height: auto;
+    width: auto;
+    min-width: 160px;
+    padding: 6px 14px;
+    box-sizing: border-box;
+    white-space: nowrap;
     cursor:pointer;
     transition: all ease 0.15s;
     font-size:16px;
@@ -138,8 +143,16 @@ input:hover{
     border:none;
     background-color:rgb(53, 53, 53);
     border-radius:10px;
-    height: 30px;
-    width: 125px;
+    min-height: 36px;
+    height: auto;
+    width: auto;
+    min-width: 160px;
+    padding: 6px 14px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor:pointer;
     transition: all ease 0.15s;
     text-decoration: none;
@@ -183,6 +196,7 @@ input:hover{
 }
 
 .cmd_buttons{
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     display: flex;
