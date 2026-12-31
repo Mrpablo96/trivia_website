@@ -1,5 +1,5 @@
 body{
-    font-family:dubai;
+    font-family: "Alexandria", sans-serif;
     background-image:url(Untitled326_20261209084324.png);
     background-repeat: no-repeat;
     background-position: center;
@@ -101,7 +101,7 @@ main{
     border:none;
     border-radius:10px;
     height:25px;
-    font-family: dubai;
+    font-family: "Alexandria", sans-serif;
     font-weight: bold;
     cursor:pointer;
 
