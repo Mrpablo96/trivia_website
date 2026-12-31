@@ -226,3 +226,17 @@ textarea {
     font-weight: 900;
 }
 
+ [data-kind="error"],
+ .is_error {
+    color: tomato;
+ }
+
+ .message_area input,
+ .chat_message:not(.system_message) .chat_message_body,
+ .message_area input::placeholder {
+    font-family: Dubai, "Alexandria", sans-serif;
+ }
+
+ .system_message .chat_message_body {
+    font-family: "Alexandria", sans-serif;
+ }

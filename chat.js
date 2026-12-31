@@ -170,6 +170,10 @@ function updateQuestionTimer() {
   timerDisplay.classList.toggle('timer_expired', seconds === 0);
   if (seconds === 0) {
     setQuestionInteraction(false);
+    if (!timerState.isAdmin) {
+      chatInput.disabled = true;
+      sendButton.disabled = true;
+    }
   }
 }
 
@@ -220,7 +224,8 @@ function syncLiveQuestion(room) {
     timerState = {
       deadline: room.question_deadline,
       offset: room.server_time - Date.now() / 1000,
-      confirmed: room.answer_confirmed
+      confirmed: room.answer_confirmed,
+      isAdmin: room.is_admin
     };
     window.applyConfirmedAnswer?.(room.selected_option);
     updateQuestionTimer();
@@ -294,7 +299,10 @@ async function connectChat() {
     else if (data.type === 'game_ended') finishGame(data.message);
     else if (data.type === 'error') {
       const status = document.getElementById('lobby_message');
-      if (status) status.textContent = data.detail;
+      if (status) {
+        status.classList.add('is_error');
+        status.textContent = data.detail;
+      }
     }
     else if (data.type === 'presence_snapshot') {
       window.onlineRoomPlayers = new Set(data.online);

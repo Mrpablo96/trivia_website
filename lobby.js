@@ -218,6 +218,7 @@ async function refreshRoom() {
     if (room.end_message) { finishGame(room.end_message); return; }
     currentRoom = room;
     document.getElementById('room_id').textContent = room.id;
+    statusBox.classList.remove('is_error');
     statusBox.textContent = `${room.name} · ${room.players.length}/${room.capacity} players`;
     renderPlayers(room);
     deleteButton.hidden = !room.is_admin;
@@ -231,6 +232,7 @@ async function refreshRoom() {
       returnToRoomSelection('تم طردك من الروم');
       return;
     }
+    statusBox.classList.add('is_error');
     statusBox.textContent = error.status===404 ? 'This room no longer exists.' : error.message;
     deleteButton.hidden=true;
   } finally {
