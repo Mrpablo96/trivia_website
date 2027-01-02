@@ -279,8 +279,12 @@ function addChatMessage(message) {
 
 async function connectChat() {
   if (!roomCode || !chatList) return;
-  try { await api.room(`/rooms/${encodeURIComponent(roomCode)}`); }
-  catch { return; }
+  try { await api.roomSnapshot(`/rooms/${encodeURIComponent(roomCode)}`); }
+  catch {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(connectChat, 5000);
+    return;
+  }
   const token = localStorage.getItem('trivia_token');
   if (!token) { location.href = 'log_in.html'; return; }
   const scheme = API_BASE_URL.startsWith('https:') ? 'wss:' : 'ws:';
@@ -337,10 +341,12 @@ async function connectChat() {
   });
 }
 
+let permissionRefreshPending = false;
 async function refreshTurnPermission() {
-  if (!roomCode) return;
+  if (!roomCode || permissionRefreshPending || document.hidden) return;
+  permissionRefreshPending = true;
   try {
-    const room = await api.room(`/rooms/${encodeURIComponent(roomCode)}`);
+    const room = await api.roomSnapshot(`/rooms/${encodeURIComponent(roomCode)}`);
     roomRecovery.hidden = true;
     if (room.end_message) { finishGame(room.end_message); return; }
     syncLiveQuestion(room);
@@ -357,6 +363,8 @@ async function refreshTurnPermission() {
     chatInput.disabled = true;
     sendButton.disabled = true;
     imageButton.hidden = true;
+  } finally {
+    permissionRefreshPending = false;
   }
 }
 
@@ -394,4 +402,7 @@ chatInput?.addEventListener('keydown', event => {
 window.addEventListener('beforeunload', () => { clearTimeout(reconnectTimer); chatSocket?.close(); });
 connectChat();
 refreshTurnPermission();
-setInterval(refreshTurnPermission, 1500);
+setInterval(refreshTurnPermission, 3000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshTurnPermission();
+});

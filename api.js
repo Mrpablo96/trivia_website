@@ -1,6 +1,7 @@
 // Override with window.API_BASE_URL before loading this file when needed.
-const API_BASE_URL = window.API_BASE_URL || 'https://partition-recall-carnival-warming.trycloudflare.com';
+const API_BASE_URL = window.API_BASE_URL || 'https://crossing-ste-exercise-utilities.trycloudflare.com';
 let refreshPromise = null;
+const roomSnapshots = new Map();
 function clearRoomSession() {
   localStorage.removeItem('trivia_room_id');
 }
@@ -68,7 +69,30 @@ const api = {
   async room(path, method='GET', data) {
     const token = localStorage.getItem('trivia_token');
     if (!token) throw new Error('Please log in first.');
-    return this.request(path, {method, headers:{'Content-Type':'application/json', Authorization:`Bearer ${token}`}, ...(data ? {body:JSON.stringify(data)} : {})});
+    const result = await this.request(path, {method, headers:{'Content-Type':'application/json', Authorization:`Bearer ${token}`}, ...(data ? {body:JSON.stringify(data)} : {})});
+    if (method !== 'GET') roomSnapshots.clear();
+    return result;
+  },
+  async roomSnapshot(path) {
+    const token = localStorage.getItem('trivia_token');
+    const key = `${token}:${path}`;
+    const cached = roomSnapshots.get(key);
+    if (cached && (cached.pending || Date.now() - cached.time < 2500)) {
+      return cached.promise.then(room => ({
+        ...room, server_time: room.server_time + (Date.now() - cached.time) / 1000
+      }));
+    }
+    const entry = {pending:true, time:0};
+    entry.promise = this.room(path).then(room => {
+      entry.pending = false;
+      entry.time = Date.now();
+      return room;
+    }).catch(error => {
+      if (roomSnapshots.get(key) === entry) roomSnapshots.delete(key);
+      throw error;
+    });
+    roomSnapshots.set(key, entry);
+    return entry.promise;
   }
 };
 function showFormMessage(element, message, kind='error') {

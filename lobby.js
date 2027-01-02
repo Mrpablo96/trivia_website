@@ -13,6 +13,7 @@ let removalPending = false;
 let skipRemovalAnimation = false;
 let roomCheckPending = false;
 let leavingRoomPage = false;
+let lastRoomDisplay = '';
 function returnToRoomSelection(message) {
   if (leavingRoomPage) return;
   leavingRoomPage = true;
@@ -210,17 +211,22 @@ function renderPlayers(room) {
 }
 window.addEventListener('room-presence-change', () => { if (currentRoom) renderPlayers(currentRoom); });
 async function refreshRoom() {
-  if (leavingRoomPage || roomCheckPending) return;
+  if (leavingRoomPage || roomCheckPending || document.hidden) return;
   if (!roomId || localStorage.getItem('trivia_room_id') !== roomId) { returnToRoomSelection(); return; }
   roomCheckPending = true;
   try {
-    const room = await api.room(`/rooms/${encodeURIComponent(roomId)}`);
+    const room = await api.roomSnapshot(`/rooms/${encodeURIComponent(roomId)}`);
     if (room.end_message) { finishGame(room.end_message); return; }
     currentRoom = room;
     document.getElementById('room_id').textContent = room.id;
     statusBox.classList.remove('is_error');
     statusBox.textContent = `${room.name} · ${room.players.length}/${room.capacity} players`;
-    renderPlayers(room);
+    const {server_time, ...displayState} = room;
+    const displayKey = JSON.stringify(displayState);
+    if (displayKey !== lastRoomDisplay) {
+      lastRoomDisplay = displayKey;
+      renderPlayers(room);
+    }
     deleteButton.hidden = !room.is_admin;
     leaveButton.hidden = room.is_admin;
   } catch (error) {
